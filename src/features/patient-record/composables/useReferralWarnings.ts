@@ -126,7 +126,6 @@ export function useReferralWarnings(props: ReferralWarningData) {
       avgDias.value != null
     ) {
       const reading = `High blood pressure (average: ${avgSys.value}/${avgDias.value} mmHg)`
-      console.log(reading)
       if (avgSys.value > 180 || avgDias.value > 120) {
         add('BloodPressure', `${reading} [YELLOW: TO REFER]`, 'vital-stats')
       } else {
