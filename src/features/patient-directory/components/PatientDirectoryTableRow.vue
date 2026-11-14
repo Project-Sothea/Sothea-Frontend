@@ -27,7 +27,7 @@
     </td>
     <td class="px-5 py-4 text-sm border-b border-gray-200">
       <p class="text-gray-900 whitespace-no-wrap">
-        {{ familyGroup }}
+        {{ familyGroup ? familyGroup : 'N/A' }}
       </p>
     </td>
     <td class="px-5 py-4 text-sm border-b border-gray-200">
@@ -50,7 +50,7 @@ const props = defineProps<{
   name?: string
   khmerName?: string
   gender?: string
-  familyGroup?: string
+  familyGroup?: string | null
   contactNumber?: string
 }>()
 

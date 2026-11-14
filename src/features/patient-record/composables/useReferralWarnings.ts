@@ -1,4 +1,4 @@
-import { computed } from 'vue'
+import { computed, toValue, type MaybeRefOrGetter } from 'vue'
 import type FallRisk from '@patient-record/types/FallRisk'
 import type VisualAcuity from '@patient-record/types/VisualAcuity'
 import type HeightAndWeight from '@patient-record/types/HeightAndWeight'
@@ -6,118 +6,163 @@ import type PatientDetails from '@patient-record/types/PatientDetails'
 import { calculatePaedsHeightPercentile, calculatePaedsWeightPercentile } from '@shared/utils/paeds'
 
 export interface ReferralWarningData {
-  age?: number | null
-  fallRisk?: FallRisk | null
-  visualAcuity?: VisualAcuity | null
-  temperature?: number | null
-  patientDetails?: PatientDetails | null
-  heightAndWeight?: HeightAndWeight | null
-  visitDate?: Date | string | null
+  age?: MaybeRefOrGetter<number | null>
+  fallRisk?: MaybeRefOrGetter<FallRisk | null>
+  visualAcuity?: MaybeRefOrGetter<VisualAcuity | null>
+  temperature?: MaybeRefOrGetter<number | null>
+  randBloodGlucoseMmolL?: MaybeRefOrGetter<number | null>
+  avgHR?: MaybeRefOrGetter<number | null>
+  systolicBp1?: MaybeRefOrGetter<number | null>
+  diastolicBp1?: MaybeRefOrGetter<number | null>
+  systolicBp2?: MaybeRefOrGetter<number | null>
+  diastolicBp2?: MaybeRefOrGetter<number | null>
+  patientDetails?: MaybeRefOrGetter<PatientDetails | null | undefined>
+  heightAndWeight?: MaybeRefOrGetter<HeightAndWeight | null | undefined>
+  visitDate?: MaybeRefOrGetter<Date | string | null | undefined>
+}
+export type ReferralWarningId =
+  | 'Paeds'
+  | 'Temperature'
+  | 'Hypoglycaemia'
+  | 'Bradycardia'
+  | 'BloodPressure'
+  | 'Height'
+  | 'Weight'
+  | 'KhmerOptics'
+  | 'Physiotherapist'
+  | 'Hypotension'
+export interface ReferralWarning {
+  id: ReferralWarningId
+  message: string
+  section: string
 }
 
 export function useReferralWarnings(props: ReferralWarningData) {
+  const value = (key: keyof ReferralWarningData): any => toValue(props[key] as any)
+  const avgSys = computed(() =>
+    value('systolicBp1') != null && value('systolicBp2') != null
+      ? (Number(value('systolicBp1')) + Number(value('systolicBp2'))) / 2
+      : null
+  )
+  const avgDias = computed(() =>
+    value('diastolicBp1') != null && value('diastolicBp2') != null
+      ? (Number(value('diastolicBp1')) + Number(value('diastolicBp2'))) / 2
+      : null
+  )
   const heightWeightWarning = computed(() => {
-    if (props.age == null || props.age < 0 || props.age >= 2) return ''
-    const details = props.patientDetails
-    const measurements = props.heightAndWeight
-    if (!details || !measurements) return ''
-
-    const percentiles = [
-      [
-        'Height',
-        calculatePaedsHeightPercentile(
-          details.dob,
-          details.gender,
-          measurements.height,
-          props.visitDate
-        )
-      ],
-      [
-        'Weight',
-        calculatePaedsWeightPercentile(
-          details.dob,
-          details.gender,
-          measurements.weight,
-          props.visitDate
-        )
-      ]
+    const age = value('age')
+    const d = value('patientDetails')
+    const m = value('heightAndWeight')
+    const visitDate = value('visitDate')
+    if (age == null || age < 0 || age >= 2 || !d || !m) return ''
+    const ps = [
+      ['Height', calculatePaedsHeightPercentile(d.dob, d.gender, m.height, visitDate)],
+      ['Weight', calculatePaedsWeightPercentile(d.dob, d.gender, m.weight, visitDate)]
     ] as const
-    const warnings: string[] = []
-    for (const [label, percentile] of percentiles) {
-      if (percentile == null) continue
-      // Match the percentile displayed in HeightWeightModal.
-      const displayedPercentile = +percentile.toFixed(2)
-      if (displayedPercentile < 15) warnings.push(`${label} is below 15th percentile`)
-      else if (displayedPercentile > 85) warnings.push(`${label} is above 85th percentile`)
-    }
-    return warnings.join('\n')
+    return ps
+      .flatMap(([label, percentile]) => {
+        if (percentile == null) return []
+        const p = +percentile.toFixed(2)
+        return p < 15
+          ? `${label} is below 15th percentile`
+          : p > 85
+            ? `${label} is above 85th percentile`
+            : []
+      })
+      .join('\n')
   })
-
   const needsKhmerOpticsReferral = computed(() => {
-    const visualAcuity = props.visualAcuity
-    if (!visualAcuity) return false
-    return visualAcuity.lEyeVision > 24 || visualAcuity.rEyeVision > 24
+    const v = value('visualAcuity')
+    return !!v && (v.lEyeVision > 24 || v.rEyeVision > 24)
   })
-
   const visualAcuityFmt = computed(() => {
-    const visualAcuity = props.visualAcuity
-    if (!visualAcuity) return ''
-    const fmt = []
-    if (visualAcuity.lEyeVision > 24) {
-      fmt.push(`L: ${visualAcuity.lEyeVision}/24`)
-    }
-    if (visualAcuity.rEyeVision > 24) {
-      fmt.push(`R: ${visualAcuity.rEyeVision}/24`)
-    }
-    return fmt.join(', ')
+    const v = value('visualAcuity')
+    if (!v) return ''
+    return [
+      v.lEyeVision > 24 && `L: ${v.lEyeVision}/24`,
+      v.rEyeVision > 24 && `R: ${v.rEyeVision}/24`
+    ]
+      .filter(Boolean)
+      .join(', ')
   })
-
   const fallRiskScore = computed(() => {
-    if (!props.fallRisk) return 0
-    return (
-      (props.fallRisk.sideToSideBalance ?? 0) +
-      (props.fallRisk.semiTandemBalance ?? 0) +
-      (props.fallRisk.tandemBalance ?? 0) +
-      (props.fallRisk.gaitSpeedTest ?? 0) +
-      (props.fallRisk.chairStandTest ?? 0)
-    )
+    const f = value('fallRisk')
+    return f
+      ? (f.sideToSideBalance ?? 0) +
+          (f.semiTandemBalance ?? 0) +
+          (f.tandemBalance ?? 0) +
+          (f.gaitSpeedTest ?? 0) +
+          (f.chairStandTest ?? 0)
+      : 0
   })
-  const needsPhysiotherapistReferral = computed(() => {
-    if (!props.fallRisk) return false
-    return fallRiskScore.value < 7
-  })
+  const needsPhysiotherapistReferral = computed(
+    () => !!value('fallRisk') && fallRiskScore.value < 7
+  )
+  const warnings = computed(() => {
+    const result = {} as Record<ReferralWarningId, ReferralWarning | null>
+    const add = (id: ReferralWarningId, message: string, section: string) => {
+      result[id] = { id, message, section }
+    }
+    const age = value('age')
+    const temperature = value('temperature')
+    const glucose = value('randBloodGlucoseMmolL')
+    const hr = value('avgHR')
 
-  const warningLinks = computed(() => {
-    const flags: { message: string; section: string }[] = []
-    if (props.age != null && props.age <= 16) {
-      flags.push({ message: `PAEDS required: ${props.age} years old`, section: 'patient' })
+    if (age != null && age <= 16) add('Paeds', `PAEDS required: ${age} years old`, 'patient')
+
+    if (temperature != null && temperature >= 38)
+      add('Temperature', `Referral to ID needed (${temperature}°C)`, 'vital-stats')
+    if (glucose != null && glucose < 4)
+      add('Hypoglycaemia', `Hypoglycaemia (${glucose} mmol/L)`, 'vital-stats')
+    if (hr != null && hr < 60)
+      add('Bradycardia', `Bradycardia (${hr} beats per minute)`, 'vital-stats')
+
+    if (
+      value('systolicBp1') != null &&
+      value('systolicBp1') > 90 &&
+      value('diastolicBp1') != null &&
+      value('diastolicBp1') > 140 &&
+      avgSys.value != null &&
+      avgDias.value != null
+    ) {
+      const reading = `High blood pressure (average: ${avgSys.value}/${avgDias.value} mmHg)`
+      console.log(reading)
+      if (avgSys.value > 180 || avgDias.value > 120) {
+        add('BloodPressure', `${reading} [YELLOW: TO REFER]`, 'vital-stats')
+      } else {
+        add('BloodPressure', `${reading} [RED: ABNORMAL, PROCEED H/W]`, 'vital-stats')
+      }
+    } else if (avgSys.value != null && avgSys.value < 90) {
+      add('Hypotension', `Hypotension (systolic: ${avgSys.value} mmHg)`, 'vital-stats')
     }
-    if (props.temperature != null && props.temperature >= 38) {
-      flags.push({ message: `Referral to ID needed (${props.temperature}°C)`, section: 'vital-stats' })
-    }
-    if (heightWeightWarning.value) {
-      flags.push(
-        ...heightWeightWarning.value.split('\n').map((message) => ({
-          message,
-          section: 'height-weight'
-        }))
+
+    for (const message of heightWeightWarning.value ? heightWeightWarning.value.split('\n') : [])
+      add(message.startsWith('Height') ? 'Height' : 'Weight', message, 'height-weight')
+
+    if (needsKhmerOpticsReferral.value)
+      add(
+        'KhmerOptics',
+        `Referral to Khmer Optics needed (${visualAcuityFmt.value})`,
+        'visual-acuity'
       )
-    }
-    if (needsKhmerOpticsReferral.value) {
-      flags.push({ message: `Referral to Khmer Optics needed (${visualAcuityFmt.value})`, section: 'visual-acuity' })
-    }
-    if (needsPhysiotherapistReferral.value) {
-      flags.push({ message: `Referral to Physiotherapist needed (Fall Risk Score: ${fallRiskScore.value})`, section: 'fall-risk' })
-    }
-    return flags
-  })
-  const redFlags = computed(() => warningLinks.value.map((flag) => flag.message))
 
+    if (needsPhysiotherapistReferral.value)
+      add(
+        'Physiotherapist',
+        `Referral to Physiotherapist needed (Fall Risk Score: ${fallRiskScore.value})`,
+        'fall-risk'
+      )
+    return result
+  })
+  const warningLinks = computed(() =>
+    Object.values(warnings.value).filter((warning): warning is ReferralWarning => !!warning)
+  )
   return {
     heightWeightWarning,
     needsKhmerOpticsReferral,
     needsPhysiotherapistReferral,
-    redFlags,
-    warningLinks
+    redFlags: computed(() => warningLinks.value.map((f) => f.message)),
+    warningLinks,
+    warnings
   }
 }

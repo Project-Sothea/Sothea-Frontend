@@ -1,6 +1,6 @@
-import { parseDob } from './age'
-import heightCsv from '../data/who-height-for-age.csv?raw'
-import weightCsv from '../data/who-weight-for-age.csv?raw'
+import { parseDob } from '@shared/utils/age'
+import heightCsv from '@shared/data/who-height-for-age.csv?raw'
+import weightCsv from '@shared/data/who-weight-for-age.csv?raw'
 
 type Gender = 'M' | 'F'
 type Lms = { l: number; m: number; s: number }

@@ -1,8 +1,5 @@
 <template>
-  <p
-    class="text-sm text-red-500 hidden data-[visible=true]:block"
-    :data-visible="age !== null && age <= 16"
-  >
+  <p v-if="age !== null && age <= 16" class="text-sm text-red-500">
     PAEDS required
   </p>
 
@@ -12,17 +9,10 @@
       <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
         <!-- Name -->
         <div>
-          <label class="mb-1 block text-sm font-medium text-dark"
-            >Name <span class="req">*</span></label
-          >
+          <label class="mb-1 block text-sm font-medium text-dark">Name <span class="req">*</span></label>
           <div class="relative">
-            <input
-              v-model="name"
-              :disabled="disabled"
-              type="text"
-              placeholder="Name"
-              class="w-full bg-transparent rounded-md border border-stroke py-1.5 pr-3 pl-12 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200"
-            />
+            <input v-model="name" :disabled="disabled" type="text" placeholder="Name"
+              class="w-full bg-transparent rounded-md border border-stroke py-1.5 pr-3 pl-12 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200" />
             <span class="absolute top-1/2 left-4 -translate-y-1/2 pointer-events-none z-30">
               <img src="@/assets/user.svg" width="20" height="20" />
             </span>
@@ -30,17 +20,10 @@
         </div>
         <!-- Khmer Name -->
         <div>
-          <label class="mb-1 block text-sm font-medium text-dark"
-            >Khmer Name <span class="req">*</span></label
-          >
+          <label class="mb-1 block text-sm font-medium text-dark">Khmer Name <span class="req">*</span></label>
           <div class="relative">
-            <input
-              v-model="khmerName"
-              :disabled="disabled"
-              type="text"
-              placeholder="Khmer Name"
-              class="w-full bg-transparent rounded-md border border-stroke py-1.5 pr-3 pl-12 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200"
-            />
+            <input v-model="khmerName" :disabled="disabled" type="text" placeholder="Khmer Name"
+              class="w-full bg-transparent rounded-md border border-stroke py-1.5 pr-3 pl-12 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200" />
             <span class="absolute top-1/2 left-4 -translate-y-1/2 pointer-events-none z-30">
               <img src="@/assets/user.svg" width="20" height="20" />
             </span>
@@ -55,29 +38,19 @@
             <span class="req">*</span>
           </label>
           <div class="relative z-40">
-            <VueDatePicker
-              v-model="dob"
-              :disabled="disabled"
-              :max-date="maxDate"
-              :time-config="{ enableTimePicker: false }"
-              :formats="{ input: 'dd/MM/yyyy' }"
-              :text-input="{
+            <VueDatePicker v-model="dob" :disabled="disabled" :max-date="maxDate"
+              :time-config="{ enableTimePicker: false }" :formats="{ input: 'dd/MM/yyyy' }" :text-input="{
                 format: parseDobInput,
                 enterSubmit: true,
                 tabSubmit: true,
                 openMenu: 'open'
-              }"
-              :input-attrs="{
+              }" :input-attrs="{
                 id: 'patient-dob', clearable: false, inputmode: 'text', required: true,
                 state: form.dobInputError.value ? false : undefined
-              }"
-              :aria-labels="{ input: 'Date of birth', calendarIcon: 'Choose date of birth' }"
-              auto-apply
-              placeholder="DD/MM/YYYY"
-              :data-warning="age !== null && age <= 16"
+              }" :aria-labels="{ input: 'Date of birth', calendarIcon: 'Choose date of birth' }" auto-apply
+              placeholder="DD/MM/YYYY" :data-warning="age !== null && age <= 16"
               class="dob-picker data-[warning=true]:[--dp-background-color:theme('colors.red.200')] data-[warning=true]:![--dp-disabled-color:theme('colors.red.200')] "
-              @text-input="validateDobInput"
-            />
+              @text-input="validateDobInput" />
           </div>
           <p v-if="form.dobInputError.value" class="mt-1 text-sm text-red-500" role="alert">
             {{ form.dobInputError.value }}
@@ -85,23 +58,14 @@
         </div>
         <div>
           <label class="mb-1 block text-sm font-medium text-dark">Age</label>
-          <input
-            :value="form.ageComputed.value"
-            readonly
-            disabled
-            class="w-full bg-[#3f51b5]/50 rounded-md border border-stroke py-1.5 px-3 text-dark-6 outline-none disabled:cursor-default"
-          />
+          <input :value="form.ageComputed.value" readonly disabled
+            class="w-full bg-[#3f51b5]/50 rounded-md border border-stroke py-1.5 px-3 text-dark-6 outline-none disabled:cursor-default" />
         </div>
         <div>
-          <label class="mb-1 block text-sm font-medium text-dark"
-            >Gender <span class="req">*</span></label
-          >
+          <label class="mb-1 block text-sm font-medium text-dark">Gender <span class="req">*</span></label>
           <div class="relative z-20">
-            <select
-              v-model="gender"
-              :disabled="disabled"
-              class="relative z-20 w-full appearance-none rounded-md border border-stroke bg-transparent py-1.5 pl-3 pr-12 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200"
-            >
+            <select v-model="gender" :disabled="disabled"
+              class="relative z-20 w-full appearance-none rounded-md border border-stroke bg-transparent py-1.5 pl-3 pr-12 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200">
               <option value="M">M</option>
               <option value="F">F</option>
             </select>
@@ -117,13 +81,8 @@
         <div>
           <label class="mb-1 block text-sm font-medium text-dark">Contact No. </label>
           <div class="relative">
-            <input
-              v-model="contactNo"
-              :disabled="disabled"
-              type="tel"
-              placeholder="Contact No."
-              class="w-full bg-transparent rounded-md border border-stroke py-1.5 pr-3 pl-12 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200"
-            />
+            <input v-model="contactNo" :disabled="disabled" type="tel" placeholder="Contact No."
+              class="w-full bg-transparent rounded-md border border-stroke py-1.5 pr-3 pl-12 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200" />
             <span class="absolute top-1/2 left-4 -translate-y-1/2 pointer-events-none z-30">
               <img src="@/assets/phone.svg" width="20" height="20" />
             </span>
@@ -134,11 +93,8 @@
             Village <span class="req">*</span>
           </label>
           <div class="relative">
-            <select
-              v-model="village"
-              :disabled="disabled"
-              class="w-full bg-transparent rounded-md border border-stroke py-1.5 pr-3 pl-12 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200"
-            >
+            <select v-model="village" :disabled="disabled"
+              class="w-full bg-transparent rounded-md border border-stroke py-1.5 pr-3 pl-12 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200">
               <option value="SO">Srae Ou</option>
               <option value="KS">Krang Svat</option>
             </select>
@@ -153,17 +109,10 @@
       <!-- Row 4: Family Group, Drug Allergies -->
       <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
         <div>
-          <label class="mb-1 block text-sm font-medium text-dark"
-            >Family Group</label
-          >
+          <label class="mb-1 block text-sm font-medium text-dark">Family Group</label>
           <div class="relative">
-            <input
-              v-model="familyGroup"
-              :disabled="disabled"
-              type="text"
-              placeholder="Family Group"
-              class="w-full bg-transparent rounded-md border border-stroke py-1.5 pr-3 pl-12 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200"
-            />
+            <input v-model="familyGroup" :disabled="disabled" type="text" placeholder="Family Group"
+              class="w-full bg-transparent rounded-md border border-stroke py-1.5 pr-3 pl-12 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200" />
             <span class="absolute top-1/2 left-4 -translate-y-1/2 pointer-events-none z-30">
               <img src="@/assets/users.svg" width="20" height="20" />
             </span>
@@ -172,13 +121,9 @@
         <div>
           <label class="mb-1 block text-sm font-medium text-dark">Drug Allergies</label>
           <div class="relative">
-            <input
-              v-model="drugAllergies"
-              :disabled="disabled"
-              type="text"
+            <input v-model="drugAllergies" :disabled="disabled" type="text"
               :placeholder="disabled ? 'No drug allergies' : 'Enter Drug Allergies'"
-              class="w-full bg-transparent rounded-md border border-stroke py-1.5 pr-3 pl-12 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200"
-            />
+              class="w-full bg-transparent rounded-md border border-stroke py-1.5 pr-3 pl-12 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200" />
             <span class="absolute top-1/2 left-4 -translate-y-1/2 pointer-events-none z-30">
               <img src="@/assets/drug.svg" width="20" height="20" />
             </span>
@@ -191,25 +136,12 @@
       <div class="flex h-full flex-col">
         <label class="mb-1 block text-sm font-medium text-dark">Photo ID</label>
         <div :class="['relative', { 'bg-gray-200': disabled, 'bg-white': !disabled }]">
-          <label
-            for="file"
-            class="flex h-full min-h-[18rem] w-full cursor-pointer items-center justify-center rounded-md border border-dashed border-gray-300 p-3"
-          >
-            <input
-              type="file"
-              name="file"
-              id="file"
-              class="sr-only"
-              :disabled="disabled"
-              @change="$emit('imageUpload', $event)"
-              accept=".jpg,.jpeg,.png,.heic"
-            />
-            <img
-              v-if="form.selectedPhoto.value"
-              :src="form.selectedPhoto.value"
-              alt="Selected Image"
-              class="h-40 w-52 rounded-lg object-cover"
-            />
+          <label for="file"
+            class="flex h-full min-h-[18rem] w-full cursor-pointer items-center justify-center rounded-md border border-dashed border-gray-300 p-3">
+            <input type="file" name="file" id="file" class="sr-only" :disabled="disabled"
+              @change="$emit('imageUpload', $event)" accept=".jpg,.jpeg,.png,.heic" />
+            <img v-if="form.selectedPhoto.value" :src="form.selectedPhoto.value" alt="Selected Image"
+              class="h-40 w-52 rounded-lg object-cover" />
             <template v-else>
               <span class="flex items-center justify-center">
                 <img src="@/assets/camera.svg" height="20" width="20" />

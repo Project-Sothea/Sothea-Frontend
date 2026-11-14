@@ -3,10 +3,8 @@
     <div class="flex items-center justify-center">
       <div class="flex flex-col rounded-lg w-3/4 max-h-fit border border-gray-300 p-10">
         <h1>Height & Weight</h1>
-        <p
-          class="text-sm text-red-500 whitespace-pre-line hidden data-[visible=true]:block"
-          :data-visible="paedsPercentileWarning !== ''"
-        >{{ paedsPercentileWarning }}</p>
+        <p v-if="!!warnings.Height || !!warnings.Weight" class="text-sm text-red-500 whitespace-pre-line">{{
+          [warnings.Height?.message, warnings.Weight?.message].filter(Boolean).join('\n') }}</p>
         <br />
         <div class="flex flex-col">
           <!-- Row 1 -->
@@ -14,37 +12,19 @@
             <!-- Height -->
             <div class="w-1/2">
               <label for="" class="mb-1 block text-sm font-medium text-dark">
-                Height (cm) <span class="req">*</span></label
-              >
-              <input
-                v-model="height"
-                type="number"
-                step="1"
-                placeholder="cm"
+                Height (cm) <span class="req">*</span></label>
+              <input v-model="height" type="number" step="1" placeholder="cm"
                 class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2"
-                :disabled="!isEditing"
-                @keydown="preventNegative"
-                min="0"
-                max="9999"
-              />
+                :disabled="!isEditing" @keydown="preventNegative" min="0" max="9999" />
             </div>
 
             <!-- Weight -->
             <div class="ml-3 w-1/2">
               <label for="" class="mb-1 block text-sm font-medium text-dark">
-                Weight (kg) <span class="req">*</span></label
-              >
-              <input
-                v-model="weight"
-                type="number"
-                step="0.1"
-                placeholder="kg"
+                Weight (kg) <span class="req">*</span></label>
+              <input v-model="weight" type="number" step="0.1" placeholder="kg"
                 class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2"
-                :disabled="!isEditing"
-                @keydown="preventNegative"
-                min="0"
-                max="9999"
-              />
+                :disabled="!isEditing" @keydown="preventNegative" min="0" max="9999" />
             </div>
           </div>
 
@@ -53,49 +33,31 @@
             <!-- Paeds: Height % -->
             <div class="w-1/2">
               <div class="flex flex-row content-center">
-                <button
-                  @click="showHeightModal = true"
-                  class="mr-1.5 mb-1.5"
-                  title="Paeds Height Charts"
-                >
+                <button @click="showHeightModal = true" class="mr-1.5 mb-1.5" title="Paeds Height Charts">
                   <img src="@/assets/info.svg" alt="chart" class="w-6 h-6" />
                 </button>
                 <label for="" class="mb-1 pt-0.5 block text-sm font-medium text-dark">
-                  Paeds: Height % <span class="req">*</span></label
-                >
+                  Paeds: Height % <span class="req">*</span></label>
               </div>
-              <input
-                :value="paedsHeight"
-                :data-warning="paedsHeight !== null && (paedsHeight < 3 || paedsHeight > 97)"
-                type="number"
-                placeholder=""
+              <input :value="paedsHeight" :data-warning="paedsHeight !== null && (paedsHeight < 3 || paedsHeight > 97)"
+                type="number" placeholder=""
                 class="w-full bg-[#3f51b5]/50 rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-2 disabled:border-gray-2 data-[warning=true]:bg-red-200"
-                disabled
-              />
+                disabled />
             </div>
 
             <!-- Paeds: Weight % -->
             <div class="ml-3 w-1/2">
               <div class="flex flex-row">
-                <button
-                  @click="showWeightModal = true"
-                  class="mr-1.5 mb-1.5"
-                  title="Paeds Weight Charts"
-                >
+                <button @click="showWeightModal = true" class="mr-1.5 mb-1.5" title="Paeds Weight Charts">
                   <img src="@/assets/info.svg" alt="chart" class="w-6 h-6" />
                 </button>
                 <label for="" class="mb-1 pt-0.5 block text-sm font-medium text-dark">
-                  Paeds: Weight % <span class="req">*</span></label
-                >
+                  Paeds: Weight % <span class="req">*</span></label>
               </div>
-              <input
-                :value="paedsWeight"
-                :data-warning="paedsWeight !== null && (paedsWeight < 3 || paedsWeight > 97)"
-                type="number"
-                placeholder=""
+              <input :value="paedsWeight" :data-warning="paedsWeight !== null && (paedsWeight < 3 || paedsWeight > 97)"
+                type="number" placeholder=""
                 class="w-full bg-[#3f51b5]/50 rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-2 disabled:border-gray-2 data-[warning=true]:bg-red-200"
-                disabled
-              />
+                disabled />
             </div>
           </div>
 
@@ -104,16 +66,9 @@
             <!-- BMI -->
             <div class="w-1/3">
               <label for="" class="mb-1 block text-sm font-medium text-dark">
-                BMI <span class="req">*</span></label
-              >
-              <input
-                :value="bmi"
-                disabled
-                type="number"
-                step="0.1"
-                placeholder=""
-                class="w-full bg-[#3f51b5]/50 rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-2 disabled:border-gray-2"
-              />
+                BMI <span class="req">*</span></label>
+              <input :value="bmi" disabled type="number" step="0.1" placeholder=""
+                class="w-full bg-[#3f51b5]/50 rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-2 disabled:border-gray-2" />
             </div>
           </div>
 
@@ -122,15 +77,9 @@
             <!-- BMI Analysis-->
             <div class="w-1/3">
               <label for="" class="mb-1 block text-sm font-medium text-dark">
-                BMI Analysis <span class="req">*</span></label
-              >
-              <input
-                :value="bmiAnalysis"
-                disabled
-                type="text"
-                placeholder=""
-                class="w-full bg-[#3f51b5]/50 rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-2 disabled:border-gray-2"
-              />
+                BMI Analysis <span class="req">*</span></label>
+              <input :value="bmiAnalysis" disabled type="text" placeholder=""
+                class="w-full bg-[#3f51b5]/50 rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-2 disabled:border-gray-2" />
             </div>
           </div>
 
@@ -146,25 +95,13 @@
 
               <div class="flex items-center gap-6 pt-0.5">
                 <label class="inline-flex items-center gap-2">
-                  <input
-                    type="radio"
-                    name="lost-weight-3-months"
-                    class="w-4 h-4"
-                    v-model="icopeLostWeightPastMonths"
-                    :value="true"
-                    :disabled="!isEditing"
-                  />
+                  <input type="radio" name="lost-weight-3-months" class="w-4 h-4" v-model="icopeLostWeightPastMonths"
+                    :value="true" :disabled="!isEditing" />
                   <span class="text-sm">Y</span>
                 </label>
                 <label class="inline-flex items-center gap-2">
-                  <input
-                    type="radio"
-                    name="lost-weight-3-months"
-                    class="w-4 h-4"
-                    v-model="icopeLostWeightPastMonths"
-                    :value="false"
-                    :disabled="!isEditing"
-                  />
+                  <input type="radio" name="lost-weight-3-months" class="w-4 h-4" v-model="icopeLostWeightPastMonths"
+                    :value="false" :disabled="!isEditing" />
                   <span class="text-sm">N</span>
                 </label>
               </div>
@@ -177,25 +114,13 @@
 
               <div class="flex items-center gap-6 pt-0.5">
                 <label class="inline-flex items-center gap-2">
-                  <input
-                    type="radio"
-                    name="no-desire-to-eat"
-                    class="w-4 h-4"
-                    v-model="icopeNoDesireToEat"
-                    :value="true"
-                    :disabled="!isEditing"
-                  />
+                  <input type="radio" name="no-desire-to-eat" class="w-4 h-4" v-model="icopeNoDesireToEat" :value="true"
+                    :disabled="!isEditing" />
                   <span class="text-sm">Y</span>
                 </label>
                 <label class="inline-flex items-center gap-2">
-                  <input
-                    type="radio"
-                    name="no-desire-to-eat"
-                    class="w-4 h-4"
-                    v-model="icopeNoDesireToEat"
-                    :value="false"
-                    :disabled="!isEditing"
-                  />
+                  <input type="radio" name="no-desire-to-eat" class="w-4 h-4" v-model="icopeNoDesireToEat"
+                    :value="false" :disabled="!isEditing" />
                   <span class="text-sm">N</span>
                 </label>
               </div>
@@ -204,28 +129,20 @@
 
           <!-- Edit Button -->
           <div class="flex flex-row-reverse w-full mt-5">
-            <button
-              v-if="!isEditing && !isAdd"
-              @click="toggleEdit"
-              class="px-5 py-2 transition ease-in duration-200 rounded-lg text-sm text-[#3f51b5] hover:bg-[#3f51b5] hover:text-white border-2 border-[#3f51b5] focus:outline-none"
-            >
+            <button v-if="!isEditing && !isAdd" @click="toggleEdit"
+              class="px-5 py-2 transition ease-in duration-200 rounded-lg text-sm text-[#3f51b5] hover:bg-[#3f51b5] hover:text-white border-2 border-[#3f51b5] focus:outline-none">
               Edit
             </button>
           </div>
 
           <!-- Save Edits Button -->
           <div class="flex flex-row-reverse w-full mt-5 gap-3" v-if="isEditing && !isAdd">
-            <button
-              @click="submitData"
-              class="px-5 py-2 transition ease-in duration-200 rounded-lg text-sm text-[#3f51b5] hover:bg-[#3f51b5] hover:text-white border-2 border-[#3f51b5] focus:outline-none"
-            >
+            <button @click="submitData"
+              class="px-5 py-2 transition ease-in duration-200 rounded-lg text-sm text-[#3f51b5] hover:bg-[#3f51b5] hover:text-white border-2 border-[#3f51b5] focus:outline-none">
               Save Edits
             </button>
-            <button
-              type="button"
-              @click="discardEdit"
-              class="px-5 py-2 transition ease-in duration-200 rounded-lg text-sm text-red-600 hover:bg-red-600 hover:text-white border-2 border-red-600 focus:outline-none"
-            >
+            <button type="button" @click="discardEdit"
+              class="px-5 py-2 transition ease-in duration-200 rounded-lg text-sm text-red-600 hover:bg-red-600 hover:text-white border-2 border-red-600 focus:outline-none">
               Discard Changes
             </button>
           </div>
@@ -234,56 +151,30 @@
     </div>
 
     <!-- Height Percentile Modal -->
-    <div
-      v-if="showHeightModal"
-      class="fixed inset-0 z-50 flex items-center justify-center bg-gray-800 bg-opacity-75 max-h-full max-w-full"
-    >
-      <div
-        class="bg-white rounded-lg p-5 max-w-full overflow-y-auto"
-        style="max-height: 95%; max-width: 60%"
-      >
+    <div v-if="showHeightModal"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-gray-800 bg-opacity-75 max-h-full max-w-full">
+      <div class="bg-white rounded-lg p-5 max-w-full overflow-y-auto" style="max-height: 95%; max-width: 60%">
         <div class="flex justify-end">
           <button @click="showHeightModal = false" class="text-gray-700 hover:text-gray-900">
             Close
           </button>
         </div>
-        <img
-          src="@/assets/height-percentile-boys.jpg"
-          alt="height percentile boys"
-          class="w-full mb-4"
-        />
-        <img
-          src="@/assets/height-percentile-girls.jpg"
-          alt="height percentile girls"
-          class="w-full"
-        />
+        <img src="@/assets/height-percentile-boys.jpg" alt="height percentile boys" class="w-full mb-4" />
+        <img src="@/assets/height-percentile-girls.jpg" alt="height percentile girls" class="w-full" />
       </div>
     </div>
 
     <!-- Weight Percentile Modal -->
-    <div
-      v-if="showWeightModal"
-      class="fixed inset-0 z-50 flex items-center justify-center bg-gray-800 bg-opacity-75 max-h-full max-w-full"
-    >
-      <div
-        class="bg-white rounded-lg p-5 max-w-full overflow-y-auto"
-        style="max-height: 95%; max-width: 60%"
-      >
+    <div v-if="showWeightModal"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-gray-800 bg-opacity-75 max-h-full max-w-full">
+      <div class="bg-white rounded-lg p-5 max-w-full overflow-y-auto" style="max-height: 95%; max-width: 60%">
         <div class="flex justify-end">
           <button @click="showWeightModal = false" class="text-gray-700 hover:text-gray-900">
             Close
           </button>
         </div>
-        <img
-          src="@/assets/weight-percentile-boys.jpg"
-          alt="weight percentile boys"
-          class="w-full mb-4"
-        />
-        <img
-          src="@/assets/weight-percentile-girls.jpg"
-          alt="weight percentile girls"
-          class="w-full"
-        />
+        <img src="@/assets/weight-percentile-boys.jpg" alt="weight percentile boys" class="w-full mb-4" />
+        <img src="@/assets/weight-percentile-girls.jpg" alt="weight percentile girls" class="w-full" />
       </div>
     </div>
   </div>
@@ -298,6 +189,7 @@ import type HeightAndWeight from '@patient-record/types/HeightAndWeight'
 import { updateSection } from '@features/patient-record/api/visit'
 import { useAutoDraft } from '@features/patient-record/composables/useAutoDraft'
 import { calculateAge } from '@shared/utils/age'
+import { useReferralWarnings } from '@patient-record/composables/useReferralWarnings'
 import {
   calculatePaedsHeightPercentile,
   calculatePaedsWeightPercentile
@@ -332,6 +224,8 @@ const showIcope = computed<boolean>(() =>
 const showPaeds = computed<boolean>(() =>
   calculatedAge.value != null ? calculatedAge.value <= 16 : true
 )
+
+const { warnings } = useReferralWarnings({ age: calculatedAge, patientDetails: computed(() => props.patientData?.patientDetails), heightAndWeight: computed(() => ({ height: height.value!, weight: weight.value!, icopeLostWeightPastMonths: icopeLostWeightPastMonths.value, icopeNoDesireToEat: icopeNoDesireToEat.value })), visitDate: computed(() => props.patientData?.admin?.regDate) })
 
 const showHeightModal = ref(false)
 const showWeightModal = ref(false)
@@ -397,20 +291,6 @@ const paedsWeight = computed(() => {
     props.patientData?.admin?.regDate
   )
   return percentile == null ? null : +percentile.toFixed(2)
-})
-
-const paedsPercentileWarning = computed(() => {
-  const age = calculatedAge.value
-  if (age == null || age < 0 || age >= 2) return ''
-
-  const warnings: string[] = []
-  const percentiles = [['Height', paedsHeight.value], ['Weight', paedsWeight.value]] as const
-  for (const [label, percentile] of percentiles) {
-    if (percentile == null) continue
-    if (percentile < 15) warnings.push(`${label} is below 15th percentile`)
-    else if (percentile > 85) warnings.push(`${label} is above 85th percentile`)
-  }
-  return warnings.join('\n')
 })
 
 const bmiAnalysis = computed(() => {
@@ -513,6 +393,7 @@ h1 {
   font-size: 1.25rem;
   font-weight: 500;
 }
+
 .req {
   color: red;
 }

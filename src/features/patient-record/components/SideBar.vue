@@ -196,9 +196,9 @@
                 Vital Statistics
               </span>
           <WarningIndicator
-            v-if="temperature != null && temperature >= 38"
+            v-if="warnings.Temperature || warnings.Hypoglycaemia || warnings.Bradycardia || warnings.BloodPressure || warnings.Hypotension"
             class="ml-2"
-            tooltip="Referral to ID needed: High Temperature"
+            tooltip="Red flags in Vital Statistics."
           />
         </a>
 
@@ -648,12 +648,18 @@ const props = defineProps<{
   fallRisk?: FallRisk | null
   visualAcuity?: VisualAcuity | null
   temperature?: number | null
+  randBloodGlucoseMmolL?: number | null
+  avgHR?: number | null
+  systolicBp1?: number | null
+  diastolicBp1?: number | null
+  systolicBp2?: number | null
+  diastolicBp2?: number | null
   patientDetails?: PatientDetails | null
   heightAndWeight?: HeightAndWeight | null
   visitDate?: Date | string | null
 }>()
 
-const { heightWeightWarning, needsKhmerOpticsReferral, needsPhysiotherapistReferral, redFlags } =
+const { heightWeightWarning, needsKhmerOpticsReferral, needsPhysiotherapistReferral, warnings } =
   useReferralWarnings(props)
 
 const isFallRiskDisabled = computed(() => props.age != null && props.age < 60)

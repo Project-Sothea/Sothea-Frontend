@@ -2,7 +2,7 @@
   <div class="flex items-center justify-center">
     <div class="flex flex-col rounded-lg w-3/4 max-h-fit border border-gray-300 p-10">
       <h1>Vital Statistics</h1>
-      <p class="text-sm text-red-500 hidden data-[visible=true]:block" :data-visible="temperature != null && temperature >= 38">High Temperature: Referral to ID needed</p>
+      <p v-if="!!warnings.Temperature" class="text-sm text-red-500">High Temperature: Referral to ID needed</p>
       <br />
       <div class="flex flex-col">
         <!-- Row 1 -->
@@ -16,7 +16,7 @@
               v-model="temperature"
               type="number"
               step="0.01"
-              :data-warning="temperature != null && temperature >= 38"
+              :data-warning="!!warnings.Temperature"
               placeholder="Degree Celsius"
               class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2 data-[warning=true]:bg-red-200"
               :disabled="!isEditing"
@@ -46,6 +46,8 @@
         </div>
 
         <!-- Row 2 -->
+        <p v-if="!!warnings.Hypotension" class="text-sm text-red-500">Hypotension: Systolic blood pressure below 90 mmHg</p>
+        <p v-if="!!warnings.BloodPressure" class="text-sm text-red-500">{{ warnings.BloodPressure.message }}</p>
         <div class="flex flex-row mb-2">
           <!-- Systolic BP1 -->
           <div class="w-1/4">
@@ -55,7 +57,8 @@
               type="number"
               step="0.01"
               placeholder="mmHg"
-              class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2"
+              :data-warning="!!warnings.BloodPressure || !!warnings.Hypotension"
+              class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2 data-[warning=true]:bg-red-200"
               :disabled="!isEditing"
               @keydown="preventNegative"
               min="0"
@@ -70,7 +73,8 @@
               type="number"
               step="0.01"
               placeholder="mmHg"
-              class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2"
+              :data-warning="!!warnings.BloodPressure || !!warnings.Hypotension"
+              class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2 data-[warning=true]:bg-red-200"
               :disabled="!isEditing"
               @keydown="preventNegative"
               min="0"
@@ -102,7 +106,8 @@
               type="number"
               step="0.01"
               placeholder="mmHg"
-              class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2"
+              :data-warning="!!warnings.BloodPressure"
+              class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2 data-[warning=true]:bg-red-200"
               :disabled="!isEditing"
               @keydown="preventNegative"
               min="0"
@@ -117,7 +122,8 @@
               type="number"
               step="0.01"
               placeholder="mmHg"
-              class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2"
+              :data-warning="!!warnings.BloodPressure"
+              class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2 data-[warning=true]:bg-red-200"
               :disabled="!isEditing"
               @keydown="preventNegative"
               min="0"
@@ -142,6 +148,7 @@
         </div>
 
         <!-- Row 4 -->
+      <p v-if="!!warnings.Bradycardia" class="text-sm text-red-500">Bradycardia: Average HR below 60 beats per minute</p>
         <div class="flex flex-row mb-2">
           <!-- HR1 -->
           <div class="w-1/4">
@@ -150,10 +157,11 @@
             >
             <input
               v-model="hr1"
+              :data-warning="!!warnings.Bradycardia"
               type="number"
               step="1"
               placeholder="BPM"
-              class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2"
+              class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2 data-[warning=true]:bg-red-200"
               :disabled="!isEditing"
               @keydown="preventNegative"
               min="0"
@@ -167,10 +175,11 @@
             >
             <input
               v-model="hr2"
+              :data-warning="!!warnings.Bradycardia"
               type="number"
               step="1"
               placeholder="BPM"
-              class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2"
+              class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2 data-[warning=true]:bg-red-200"
               :disabled="!isEditing"
               @keydown="preventNegative"
               min="0"
@@ -195,18 +204,20 @@
         </div>
 
         <!-- Row 5 -->
+        <p v-if="!!warnings.Hypoglycaemia" class="text-sm text-red-500">Hypoglycaemia: Random blood glucose below 4.0 mmol/L</p>
         <div class="flex flex-row mb-2" v-if="age !== null && age > 16">
           <!-- Random Blood Glucose (mmol/L) -->
-          <div class="w-1/4">
+          <div class="w-1/2">
             <label for="" class="mb-1 block text-sm font-medium text-dark">
               Random Blood Glucose (mmol/L)
             </label>
             <input
               v-model="randBloodGlucoseMmolL"
+              :data-warning="!!warnings.Hypoglycaemia"
               type="number"
               step="0.01"
               placeholder="mmol/L"
-              class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2"
+              class="w-1/2 bg-transparent rounded-md border border-stroke py-1.5 px-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2 data-[warning=true]:bg-red-200"
               :disabled="!isEditing"
               @keydown="preventNegative"
               min="0"
@@ -298,6 +309,7 @@ import type Patient from '@patient-record/types/Patient'
 import { updateSection } from '@features/patient-record/api/visit'
 import { useAutoDraft } from '@features/patient-record/composables/useAutoDraft'
 import { calculateAge } from '@shared/utils/age'
+import { useReferralWarnings } from '@patient-record/composables/useReferralWarnings'
 
 const props = defineProps<{
   patientId: string
@@ -368,14 +380,14 @@ watch(
   { immediate: true }
 )
 const avgSystolicBP = computed(() => {
-  if (systolicBp1.value && systolicBp2.value) {
+  if (systolicBp1.value != null && systolicBp2.value != null) {
     return (Number(systolicBp1.value) + Number(systolicBp2.value)) / 2
   }
   return null
 })
 
 const avgDiastolicBP = computed(() => {
-  if (diastolicBp1.value && diastolicBp2.value) {
+  if (diastolicBp1.value != null && diastolicBp2.value != null) {
     return (Number(diastolicBp1.value) + Number(diastolicBp2.value)) / 2
   }
   return null
@@ -386,6 +398,16 @@ const avgHR = computed(() => {
     return (Number(hr1.value) + Number(hr2.value)) / 2
   }
   return null
+})
+
+const { warnings } = useReferralWarnings({
+  temperature,
+  randBloodGlucoseMmolL,
+  avgHR,
+  systolicBp1,
+  diastolicBp1,
+  systolicBp2,
+  diastolicBp2
 })
 
 function buildPayload(): VitalStatistics | null {

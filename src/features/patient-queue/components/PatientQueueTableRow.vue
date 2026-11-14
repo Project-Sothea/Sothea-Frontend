@@ -31,7 +31,7 @@
     </td>
     <td class="px-5 py-4 text-sm border-b border-gray-200">
       <p class="text-gray-900 whitespace-no-wrap">
-        {{ familyGroup }}
+        {{ familyGroup ? familyGroup : 'N/A' }}
       </p>
     </td>
     <td class="px-3 py-4 text-sm border-b border-gray-200">
@@ -72,7 +72,7 @@ const props = defineProps<{
   vid?: string
   name?: string
   khmerName?: string
-  familyGroup?: string
+  familyGroup?: string | null
   gender?: string
   allergies?: string
   contactNumber?: string
