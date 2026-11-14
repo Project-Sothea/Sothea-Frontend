@@ -4,7 +4,7 @@ import type { AdminPayload } from '@patient-record/api/visit'
 
 export interface PatientPayload {
   name: string
-  familyGroup: string
+  familyGroup: string | null
   khmerName: string
   dob: Date
   gender: string

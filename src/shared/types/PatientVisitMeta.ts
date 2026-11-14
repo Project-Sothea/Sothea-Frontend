@@ -5,7 +5,7 @@
 export default interface PatientVisitMeta {
   id?: number
   vid?: number
-  familyGroup: string
+  familyGroup: string | null
   /** ISO date string (YYYY-MM-DD) of the visit registration */
   regDate: string
   queueNo: string

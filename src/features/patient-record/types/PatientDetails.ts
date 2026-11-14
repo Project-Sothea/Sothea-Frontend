@@ -1,7 +1,7 @@
 export default interface PatientDetails {
   id?: number
   name: string
-  familyGroup: string
+  familyGroup: string | null
   khmerName: string
   dob: Date
   gender: 'M' | 'F'

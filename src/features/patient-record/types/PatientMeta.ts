@@ -1,7 +1,7 @@
 export default interface PatientMeta {
   id?: number
   vid?: number
-  familyGroup: string
+  familyGroup: string | null
   regDate: Date
   queueNo: string
   name: string

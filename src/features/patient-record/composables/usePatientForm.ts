@@ -67,7 +67,6 @@ export function usePatientForm(options: UsePatientFormOptions = {}): UsePatientF
       [!!dob.value, 'Date of Birth is required'],
       [!dobInputError.value, dobInputError.value ?? 'Please enter a valid Date of Birth'],
       [!!gender.value, 'Gender is required'],
-      [familyGroup.value !== '', 'Family Group is required'],
       [!!village.value, 'Village is required'],
       [ageComputed.value !== null, 'Please enter a valid Date of Birth']
     ]
@@ -83,7 +82,7 @@ export function usePatientForm(options: UsePatientFormOptions = {}): UsePatientF
     if (!validate()) return null
     return {
       name: name.value.trim(),
-      familyGroup: familyGroup.value,
+      familyGroup: familyGroup.value.trim() || null,
       khmerName: khmerName.value.trim(),
       dob: dob.value,
       gender: gender.value || '',

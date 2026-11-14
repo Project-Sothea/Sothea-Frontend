@@ -154,7 +154,7 @@
       <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
         <div>
           <label class="mb-1 block text-sm font-medium text-dark"
-            >Family Group <span class="req">*</span></label
+            >Family Group</label
           >
           <div class="relative">
             <input
