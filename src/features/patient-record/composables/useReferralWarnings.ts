@@ -127,9 +127,9 @@ export function useReferralWarnings(props: ReferralWarningData) {
     ) {
       const reading = `High blood pressure (average: ${avgSys.value}/${avgDias.value} mmHg)`
       if (avgSys.value > 180 || avgDias.value > 120) {
-        add('BloodPressure', `${reading} [YELLOW: TO REFER]`, 'vital-stats')
+        add('BloodPressure', `${reading} [RED: TO REFER]`, 'vital-stats')
       } else {
-        add('BloodPressure', `${reading} [RED: ABNORMAL, PROCEED H/W]`, 'vital-stats')
+        add('BloodPressure', `${reading} [YELLOW: ABNORMAL, PROCEED H/W]`, 'vital-stats')
       }
     } else if (avgSys.value != null && avgSys.value < 90) {
       add('Hypotension', `Hypotension (systolic: ${avgSys.value} mmHg)`, 'vital-stats')
