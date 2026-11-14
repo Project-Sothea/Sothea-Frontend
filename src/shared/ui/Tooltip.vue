@@ -7,6 +7,7 @@
     @mouseleave="hovered = false"
     @focusin="focused = true"
     @focusout="focused = false"
+    @click="focused = false"
     @keydown.esc="hovered = focused = false"
   >
     <slot />

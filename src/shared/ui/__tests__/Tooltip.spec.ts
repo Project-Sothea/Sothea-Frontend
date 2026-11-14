@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createApp, h, nextTick, type App } from 'vue'
-import WarningIndicator from '../WarningIndicator.vue'
+import Tooltip from '../Tooltip.vue'
 
 let app: App
 
@@ -11,11 +11,13 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-function mountWarning(left = 200, top = 100) {
+function mountTooltip(left = 200, top = 100) {
   const container = document.createElement('div')
   container.style.overflow = 'hidden'
   document.body.append(container)
-  app = createApp({ render: () => h(WarningIndicator, { tooltip: 'Referral needed' }) })
+  app = createApp({
+    render: () => h(Tooltip, { text: 'Helpful information', tabindex: 0 }, () => 'Trigger')
+  })
   app.mount(container)
   const trigger = container.querySelector<HTMLElement>('[tabindex]')!
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function () {
@@ -31,9 +33,29 @@ async function flush() {
   await nextTick()
 }
 
-describe('warning tooltip', () => {
-  it('escapes the clipping container and follows its icon when the sidebar scrolls', async () => {
-    const { container, trigger, move } = mountWarning()
+describe('Tooltip', () => {
+  it('stays visible on click and hides after the pointer leaves despite click focus', async () => {
+    const { trigger } = mountTooltip()
+    trigger.dispatchEvent(new MouseEvent('mouseenter'))
+    trigger.focus()
+    await flush()
+    expect(document.querySelector('[role="tooltip"]')).not.toBeNull()
+
+    trigger.click()
+    await flush()
+    expect(document.querySelector('[role="tooltip"]')).not.toBeNull()
+
+    trigger.dispatchEvent(new MouseEvent('mouseleave'))
+    await flush()
+    expect(document.querySelector('[role="tooltip"]')).toBeNull()
+
+    trigger.dispatchEvent(new MouseEvent('mouseenter'))
+    await flush()
+    expect(document.querySelector('[role="tooltip"]')).not.toBeNull()
+  })
+
+  it('escapes the clipping container and follows its trigger when the container scrolls', async () => {
+    const { container, trigger, move } = mountTooltip()
     trigger.dispatchEvent(new MouseEvent('mouseenter'))
     await flush()
     const tooltip = document.querySelector<HTMLElement>('[role="tooltip"]')!
@@ -51,7 +73,7 @@ describe('warning tooltip', () => {
   })
 
   it('supports keyboard focus, keeps the popup inside the viewport, and dismisses with Escape', async () => {
-    const { trigger } = mountWarning(window.innerWidth - 40, 0)
+    const { trigger } = mountTooltip(window.innerWidth - 40, 0)
     trigger.focus()
     await flush()
     const tooltip = document.querySelector<HTMLElement>('[role="tooltip"]')!
