@@ -2,9 +2,9 @@ export default interface SocialHistory {
   id?: number
   vid?: number
   pastSmokingHistory: boolean
-  pastSmokingDetail: string | null
-  currentSmokingInformation: boolean
-  currentSmokingDetail: string | null
+  pastSmokingInformation: string | null
+  currentSmokingHistory: boolean
+  currentSmokingInformation: string | null
   alcoholHistory: boolean
-  alcoholDetail: string | null
+  alcoholInformation: string | null
 }

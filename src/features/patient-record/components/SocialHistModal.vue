@@ -52,7 +52,7 @@
                 rows="1"
                 aria-label="Past Smoking History remarks"
                 placeholder="If Y, no. of years"
-                v-model="pastSmokingDetail"
+                v-model="pastSmokingInformation"
                 class="w-full bg-transparent rounded-md border border-stroke p-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200"
                 :disabled="!isEditing"
                 ></textarea>
@@ -68,7 +68,7 @@
                 aria-label="Current Smoking Information: Yes"
                 name="curr-smoking-hist"
                 class="w-4 h-4"
-                v-model="currentSmokingInformation"
+                v-model="currentSmokingHistory"
                 :value="true"
                 :disabled="!isEditing"
                 />
@@ -79,7 +79,7 @@
                 aria-label="Current Smoking Information: No"
                 name="curr-smoking-hist"
                 class="w-4 h-4"
-                v-model="currentSmokingInformation"
+                v-model="currentSmokingHistory"
                 :value="false"
                 :disabled="!isEditing"
                 />
@@ -89,7 +89,7 @@
                 rows="1"
                 aria-label="Current Smoking Information remarks"
                 placeholder="If Y, how many cigarettes/day?"
-                v-model="currentSmokingDetail"
+                v-model="currentSmokingInformation"
                 class="w-full bg-transparent rounded-md border border-stroke p-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200"
                 :disabled="!isEditing"
                 ></textarea>
@@ -126,7 +126,7 @@
                 rows="1"
                 aria-label="Alcohol History remarks"
                 placeholder="If Y, how regular and what type of alcohol?"
-                v-model="alcoholDetail"
+                v-model="alcoholInformation"
                 class="w-full bg-transparent rounded-md border border-stroke p-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200"
                 :disabled="!isEditing"
                 ></textarea>
@@ -184,11 +184,11 @@ const props = defineProps<{
 }>()
 
 const pastSmokingHistory = ref<boolean | null>(null)
-const pastSmokingDetail = ref<string | null>(null)
-const currentSmokingInformation = ref<boolean | null>(null)
-const currentSmokingDetail = ref<string | null>(null)
+const pastSmokingInformation = ref<string | null>(null)
+const currentSmokingHistory = ref<boolean | null>(null)
+const currentSmokingInformation = ref<string | null>(null)
 const alcoholHistory = ref<boolean | null>(null)
-const alcoholDetail = ref<string | null>('')
+const alcoholInformation = ref<string | null>('')
 
 const toast = useToast()
 
@@ -200,11 +200,11 @@ const formDraft = useAutoDraft<SocialHistory>({
   }),
   fields: [
     { key: 'pastSmokingHistory', ref: pastSmokingHistory },
-    { key: 'pastSmokingDetail', ref: pastSmokingDetail },
+    { key: 'pastSmokingInformation', ref: pastSmokingInformation },
+    { key: 'currentSmokingHistory', ref: currentSmokingHistory },
     { key: 'currentSmokingInformation', ref: currentSmokingInformation },
-    { key: 'currentSmokingDetail', ref: currentSmokingDetail },
     { key: 'alcoholHistory', ref: alcoholHistory },
-    { key: 'alcoholDetail', ref: alcoholDetail }
+    { key: 'alcoholInformation', ref: alcoholInformation }
   ],
   persistWhen: (isEditing) => isEditing.value && !props.isAdd,
   expirationMs: 30 * 60 * 1000, // 30 minutes
@@ -229,18 +229,18 @@ function buildPayload(): SocialHistory | null {
   if (
     !runChecks([
       [pastSmokingHistory.value !== null, 'Indicate past smoking history'],
-      [currentSmokingInformation.value !== null, 'Indicate current smoking information'],
+      [currentSmokingHistory.value !== null, 'Indicate current smoking information'],
       [alcoholHistory.value !== null, 'Indicate alcohol history'],
       [
-        pastSmokingHistory.value !== true || !!pastSmokingDetail.value?.trim(),
+        pastSmokingHistory.value !== true || !!pastSmokingInformation.value?.trim(),
         'Enter past smoking remarks'
       ],
       [
-        currentSmokingInformation.value !== true || !!currentSmokingDetail.value?.trim(),
+        currentSmokingHistory.value !== true || !!currentSmokingInformation.value?.trim(),
         'Enter current smoking remarks'
       ],
       [
-        alcoholHistory.value !== true || !!alcoholDetail.value?.trim(),
+        alcoholHistory.value !== true || !!alcoholInformation.value?.trim(),
         'Enter alcohol remarks'
       ]
     ])
@@ -248,11 +248,11 @@ function buildPayload(): SocialHistory | null {
     return null
   return {
     pastSmokingHistory: pastSmokingHistory.value!,
-    pastSmokingDetail: pastSmokingDetail.value || null,
-    currentSmokingInformation: currentSmokingInformation.value!,
-    currentSmokingDetail: currentSmokingDetail.value || null,
+    pastSmokingInformation: pastSmokingInformation.value || null,
+    currentSmokingHistory: currentSmokingHistory.value!,
+    currentSmokingInformation: currentSmokingInformation.value || null,
     alcoholHistory: alcoholHistory.value!,
-    alcoholDetail: alcoholHistory.value === false ? null : alcoholDetail.value || null
+    alcoholInformation: alcoholHistory.value === false ? null : alcoholInformation.value || null
   }
 }
 
@@ -289,7 +289,7 @@ function discardEdit() {
 
 watch(alcoholHistory, (val) => {
   if (val === false) {
-    alcoholDetail.value = null
+    alcoholInformation.value = null
   }
 })
 </script>
