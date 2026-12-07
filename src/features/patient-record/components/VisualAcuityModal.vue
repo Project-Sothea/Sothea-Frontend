@@ -131,7 +131,7 @@
 
         <div class="mb-2" v-if="showIcope">
           <!-- Row 1 -->
-          <div class="text-sm font-medium text-dark">ICOPE (60 yo and above):</div>
+          <div class="text-sm font-medium text-dark">ICOPE (50 yo and above):</div>
 
           <div class="mt-1 flex flex-nowrap items-start gap-x-6">
             <div class="text-sm text-dark basis-[26rem] shrink-0">
@@ -275,7 +275,7 @@ const calculatedAge = computed(
   () => props.age ?? calculateAge(props.patientData?.patientDetails?.dob)
 )
 const showIcope = computed<boolean>(() =>
-  calculatedAge.value != null ? calculatedAge.value >= 60 : true
+  calculatedAge.value != null ? calculatedAge.value >= 50 : true
 )
 
 const icopeEyeProblem = ref<boolean | null>(null)

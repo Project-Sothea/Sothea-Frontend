@@ -229,7 +229,7 @@
         <!-- ICOPE: High blood pressure? -->
         <div class="mb-2" v-if="showIcope">
           <!-- Row 1 -->
-          <div class="text-sm font-medium text-dark">ICOPE (60 yo and above):</div>
+          <div class="text-sm font-medium text-dark">ICOPE (50 yo and above):</div>
 
           <!-- Row 2: text + radios side by side -->
           <div class="mt-1 flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -336,7 +336,7 @@ const calculatedAge = computed(
   () => props.age ?? calculateAge(props.patientData?.patientDetails?.dob)
 )
 const showIcope = computed<boolean>(() =>
-  calculatedAge.value != null ? calculatedAge.value >= 60 : true
+  calculatedAge.value != null ? calculatedAge.value >= 50 : true
 )
 
 const icopeHighBp = ref<boolean | null>(null)

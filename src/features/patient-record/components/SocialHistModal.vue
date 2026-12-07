@@ -52,7 +52,7 @@
                 rows="1"
                 aria-label="Past Smoking History remarks"
                 placeholder="If Y, no. of years"
-                v-model="pastSmokingInformation"
+                v-model="pastSmokingDetail"
                 class="w-full bg-transparent rounded-md border border-stroke p-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200"
                 :disabled="!isEditing"
                 ></textarea>
@@ -60,15 +60,15 @@
             </tr>
             <tr>
               <th scope="row" class="py-3 pr-4 text-left align-middle font-normal text-sm">
-                Current Smoking History <span class="req">*</span>
+                Current Smoking Information <span class="req">*</span>
               </th>
               <td class="py-3 text-center align-middle">
                 <input
                 type="radio"
-                aria-label="Current Smoking History: Yes"
+                aria-label="Current Smoking Information: Yes"
                 name="curr-smoking-hist"
                 class="w-4 h-4"
-                v-model="currentSmokingHistory"
+                v-model="currentSmokingInformation"
                 :value="true"
                 :disabled="!isEditing"
                 />
@@ -76,10 +76,10 @@
               <td class="py-3 text-center align-middle">
                 <input
                 type="radio"
-                aria-label="Current Smoking History: No"
+                aria-label="Current Smoking Information: No"
                 name="curr-smoking-hist"
                 class="w-4 h-4"
-                v-model="currentSmokingHistory"
+                v-model="currentSmokingInformation"
                 :value="false"
                 :disabled="!isEditing"
                 />
@@ -87,9 +87,9 @@
               <td class="py-3 pl-4 align-middle">
                 <textarea
                 rows="1"
-                aria-label="Current Smoking History remarks"
+                aria-label="Current Smoking Information remarks"
                 placeholder="If Y, how many cigarettes/day?"
-                v-model="currentSmokingInformation"
+                v-model="currentSmokingDetail"
                 class="w-full bg-transparent rounded-md border border-stroke p-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200"
                 :disabled="!isEditing"
                 ></textarea>
@@ -126,7 +126,7 @@
                 rows="1"
                 aria-label="Alcohol History remarks"
                 placeholder="If Y, how regular and what type of alcohol?"
-                v-model="alcoholInformation"
+                v-model="alcoholDetail"
                 class="w-full bg-transparent rounded-md border border-stroke p-3 text-sm text-dark-6 outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-gray-200"
                 :disabled="!isEditing"
                 ></textarea>
@@ -184,11 +184,11 @@ const props = defineProps<{
 }>()
 
 const pastSmokingHistory = ref<boolean | null>(null)
-const pastSmokingInformation = ref<string | null>(null)
-const currentSmokingHistory = ref<boolean | null>(null)
-const currentSmokingInformation = ref<string | null>(null)
+const pastSmokingDetail = ref<string | null>(null)
+const currentSmokingInformation = ref<boolean | null>(null)
+const currentSmokingDetail = ref<string | null>(null)
 const alcoholHistory = ref<boolean | null>(null)
-const alcoholInformation = ref<string | null>('')
+const alcoholDetail = ref<string | null>('')
 
 const toast = useToast()
 
@@ -200,11 +200,11 @@ const formDraft = useAutoDraft<SocialHistory>({
   }),
   fields: [
     { key: 'pastSmokingHistory', ref: pastSmokingHistory },
-    { key: 'pastSmokingInformation', ref: pastSmokingInformation },
-    { key: 'currentSmokingHistory', ref: currentSmokingHistory },
+    { key: 'pastSmokingDetail', ref: pastSmokingDetail },
     { key: 'currentSmokingInformation', ref: currentSmokingInformation },
+    { key: 'currentSmokingDetail', ref: currentSmokingDetail },
     { key: 'alcoholHistory', ref: alcoholHistory },
-    { key: 'alcoholInformation', ref: alcoholInformation }
+    { key: 'alcoholDetail', ref: alcoholDetail }
   ],
   persistWhen: (isEditing) => isEditing.value && !props.isAdd,
   expirationMs: 30 * 60 * 1000, // 30 minutes
@@ -229,18 +229,18 @@ function buildPayload(): SocialHistory | null {
   if (
     !runChecks([
       [pastSmokingHistory.value !== null, 'Indicate past smoking history'],
-      [currentSmokingHistory.value !== null, 'Indicate current smoking history'],
+      [currentSmokingInformation.value !== null, 'Indicate current smoking information'],
       [alcoholHistory.value !== null, 'Indicate alcohol history'],
       [
-        pastSmokingHistory.value !== true || !!pastSmokingInformation.value?.trim(),
+        pastSmokingHistory.value !== true || !!pastSmokingDetail.value?.trim(),
         'Enter past smoking remarks'
       ],
       [
-        currentSmokingHistory.value !== true || !!currentSmokingInformation.value?.trim(),
+        currentSmokingInformation.value !== true || !!currentSmokingDetail.value?.trim(),
         'Enter current smoking remarks'
       ],
       [
-        alcoholHistory.value !== true || !!alcoholInformation.value?.trim(),
+        alcoholHistory.value !== true || !!alcoholDetail.value?.trim(),
         'Enter alcohol remarks'
       ]
     ])
@@ -248,11 +248,11 @@ function buildPayload(): SocialHistory | null {
     return null
   return {
     pastSmokingHistory: pastSmokingHistory.value!,
-    pastSmokingInformation: pastSmokingInformation.value || null,
-    currentSmokingHistory: currentSmokingHistory.value!,
-    currentSmokingInformation: currentSmokingInformation.value || null,
+    pastSmokingDetail: pastSmokingDetail.value || null,
+    currentSmokingInformation: currentSmokingInformation.value!,
+    currentSmokingDetail: currentSmokingDetail.value || null,
     alcoholHistory: alcoholHistory.value!,
-    alcoholInformation: alcoholHistory.value === false ? null : alcoholInformation.value || null
+    alcoholDetail: alcoholHistory.value === false ? null : alcoholDetail.value || null
   }
 }
 
@@ -289,7 +289,7 @@ function discardEdit() {
 
 watch(alcoholHistory, (val) => {
   if (val === false) {
-    alcoholInformation.value = null
+    alcoholDetail.value = null
   }
 })
 </script>

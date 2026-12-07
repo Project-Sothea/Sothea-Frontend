@@ -662,7 +662,7 @@ const props = defineProps<{
 const { heightWeightWarning, needsKhmerOpticsReferral, needsPhysiotherapistReferral, warnings } =
   useReferralWarnings(props)
 
-const isFallRiskDisabled = computed(() => props.age != null && props.age < 60)
+const isFallRiskDisabled = computed(() => props.age != null && props.age < 50)
 const emit = defineEmits<{
   'update:activeSection': [section: string]
   openTryDeleteVisitModal: []

@@ -198,7 +198,7 @@
       <!-- icopeDifficultyChewing -->
       <div class="flex flex-col mt-5" v-if="showIcope">
         <div class="font-medium text-sm">
-          (ICOPE: 60 yo and above) Do you have difficulty chewing food? <span class="req">*</span>
+          (ICOPE: 50 yo and above) Do you have difficulty chewing food? <span class="req">*</span>
         </div>
 
         <!-- each column: label on top, radio below -->
@@ -232,7 +232,7 @@
       <!-- icopePainInMouth -->
       <div class="flex flex-col mt-5" v-if="showIcope">
         <div class="font-medium text-sm">
-          (ICOPE: 60 yo and above) Do you have pain in your mouth?<span class="req">*</span>
+          (ICOPE: 50 yo and above) Do you have pain in your mouth?<span class="req">*</span>
         </div>
         <div class="mt-3 flex items-start gap-8">
           <label class="flex flex-col items-center text-sm">
@@ -344,7 +344,7 @@ const calculatedAge = computed(
   () => props.age ?? calculateAge(props.patientData?.patientDetails?.dob)
 )
 const showIcope = computed<boolean>(() =>
-  calculatedAge.value != null ? calculatedAge.value >= 60 : true
+  calculatedAge.value != null ? calculatedAge.value >= 50 : true
 )
 
 const icopeDifficultyChewing = ref<boolean | null>(null)
