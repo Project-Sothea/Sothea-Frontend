@@ -358,7 +358,7 @@
 
         <Tooltip
           as="a"
-          text="Fall Risk not required for patients under 60"
+          text="Fall Risk not required for patients under 50"
           :disabled="!isFallRiskDisabled"
           class="border-l-4 border-l-transparent flex items-center p-2 my-2 transition-colors duration-200 w-full"
           :class="{
