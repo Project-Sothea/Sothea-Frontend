@@ -6,6 +6,7 @@
       <h2 class="flex items-center text-sm font-medium text-[#6675c9]">
         Age: {{ age }}
         <span v-if="age != null && age <= 16" class="ml-2">[PAEDS]</span>
+        <span v-if="age != null && age >= 50" class="ml-2">[ICOPE]</span>
       </h2>
     </div>
     <nav class="mt-3 px-6 flex flex-col flex-1">
