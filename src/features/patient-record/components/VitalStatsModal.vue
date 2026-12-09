@@ -205,7 +205,7 @@
 
         <!-- Row 5 -->
         <p v-if="!!warnings.Hypoglycaemia" class="text-sm text-red-500">Hypoglycaemia: Random blood glucose below 4.0 mmol/L</p>
-        <div class="flex flex-row mb-2" v-if="age !== null && age > 16 && randBloodGlucoseMmolL !== null">
+        <div class="flex flex-row mb-2" v-if="age !== null && age > 16">
           <!-- Random Blood Glucose (mmol/L) -->
           <div class="w-1/2">
             <label for="" class="mb-1 block text-sm font-medium text-dark">
