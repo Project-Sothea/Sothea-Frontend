@@ -41,7 +41,7 @@ const toast = useToast()
 const patientVisits = ref<PatientVisitMeta[]>([])
 const patientVisitsFixed = ref<PatientVisitMeta[]>([])
 // Unified sort state so we can reapply after data reload/filter
-const sortState = ref<{ key: null | QueueSortKey; asc: boolean }>({ key: null, asc: true })
+const sortState = ref<{ key: null | QueueSortKey; asc: boolean }>({ key: 'queueNo', asc: false })
 const dateInput = ref('')
 const maxDate = ref(formatDateISO(new Date()))
 const searchTerm = ref('')
