@@ -4,7 +4,7 @@ export default interface VitalStatistics {
   /** Body temperature in degrees Celsius */
   temperature: number
   /** Blood oxygen saturation (SpO2) as a percentage */
-  spo2: number
+  spo2: number | null
   /** First systolic blood pressure reading (mmHg) */
   systolicBp1: number | null
   /** First diastolic blood pressure reading (mmHg) */

@@ -27,10 +27,10 @@
           </div>
 
           <!-- SpO2 -->
-          <div class="ml-3 w-1/4">
+          <div class="ml-3 w-1/4"  v-if="age !== null && age > 16">
             <label for="" class="mb-1 block text-sm font-medium text-dark">
-              SpO2 <span class="req">*</span></label
-            >
+              SpO2
+              </label>
             <input
               v-model="spo2"
               type="number"
@@ -414,7 +414,6 @@ function buildPayload(): VitalStatistics | null {
   if (
     !runChecks([
       [temperature.value !== null, 'Please enter temperature'],
-      [spo2.value !== null, 'Please enter SpO2'],
       [hr1.value !== null, 'Please enter HR1'],
       [hr2.value !== null, 'Please enter HR2'],
       [avgHR.value !== null, 'Average HR cannot be empty'],
@@ -438,7 +437,7 @@ function buildPayload(): VitalStatistics | null {
   }
   return {
     temperature: temperature.value!,
-    spo2: spo2.value!,
+    spo2: spo2.value || null,
     systolicBp1: systolicBp1.value || null,
     systolicBp2: systolicBp2.value || null,
     diastolicBp1: diastolicBp1.value || null,
