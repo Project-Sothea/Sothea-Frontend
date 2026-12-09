@@ -20,6 +20,11 @@
         {{ khmerName }}
       </p>
     </td>
+    <td class="px-5 py-4 text-sm border-b border-gray-200">
+      <p class="text-gray-900 whitespace-nowrap">
+        {{ formatDateDMY(dob) }}
+      </p>
+    </td>
     <td class="px-3 py-4 text-sm border-b border-gray-200">
       <p class="text-gray-900 whitespace-no-wrap">
         {{ gender }}
@@ -49,6 +54,7 @@ const props = defineProps<{
   regDate?: string
   name?: string
   khmerName?: string
+  dob?: string
   gender?: string
   familyGroup?: string | null
   contactNumber?: string

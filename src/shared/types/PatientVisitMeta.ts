@@ -11,6 +11,7 @@ export default interface PatientVisitMeta {
   queueNo: string
   name: string
   khmerName: string
+  dob?: string
   gender: 'M' | 'F'
   village: string
   contactNo: string | undefined

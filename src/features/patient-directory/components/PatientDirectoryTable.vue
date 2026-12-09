@@ -46,6 +46,13 @@
             </th>
             <th
               scope="col"
+              class="px-5 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200"
+              style="background: rgba(63, 81, 181, 0.3)"
+            >
+              DOB
+            </th>
+            <th
+              scope="col"
               class="px-3 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200"
               style="background: rgba(63, 81, 181, 0.3)"
             >
@@ -77,6 +84,7 @@
             :regDate="patientVisit.regDate"
             :name="patientVisit.name"
             :khmerName="patientVisit.khmerName"
+            :dob="patientVisit.dob"
             :gender="patientVisit.gender"
             :familyGroup="patientVisit.familyGroup"
             :contactNumber="patientVisit.contactNo"

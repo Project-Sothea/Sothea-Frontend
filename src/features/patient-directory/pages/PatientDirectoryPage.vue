@@ -26,7 +26,7 @@ import NavBar from '@shared/ui/navigation/NavBar.vue'
 import PatientDirectoryToolbar from '@patient-directory/components/PatientDirectoryToolbar.vue'
 import PatientDirectoryTable from '@patient-directory/components/PatientDirectoryTable.vue'
 import { fetchDirectoryDefault } from '@patient-directory/api/directory'
-import { matchDateDMY } from '@shared/utils/date'
+import { filterDirectory, type DirectorySearch } from '@patient-directory/utils/search'
 import { useToast } from 'vue-toast-notification'
 import 'vue-toast-notification/dist/theme-sugar.css'
 import type PatientVisitMeta from '@shared/types/PatientVisitMeta'
@@ -34,33 +34,28 @@ import type PatientVisitMeta from '@shared/types/PatientVisitMeta'
 const toast = useToast()
 const patientVisits = ref<PatientVisitMeta[]>([])
 const patientVisitsFixed = ref<PatientVisitMeta[]>([])
+const search = ref<DirectorySearch>({ key: 'id', query: '' })
 const sortState = ref<{ key: null | 'id'; asc: boolean }>({ key: null, asc: true })
 
 async function getData() {
   try {
     const data = await fetchDirectoryDefault()
-    patientVisits.value = data
     patientVisitsFixed.value = data
+    applySearch()
   } catch (error) {
     console.error(error)
     toast.error('Failed to load patient directory')
   }
 }
 
-function handleSearch(raw: string) {
-  const searchValue = raw.toLowerCase()
-  if (!searchValue) {
-    patientVisits.value = [...patientVisitsFixed.value]
-    return
-  }
-  patientVisits.value = patientVisitsFixed.value.filter(
-    (pv) =>
-      pv.name?.toLowerCase().includes(searchValue) ||
-      pv.id?.toString().includes(searchValue) ||
-      pv.khmerName?.toLowerCase().includes(searchValue) ||
-      pv.contactNo?.includes(searchValue) ||
-      matchDateDMY(pv.regDate, searchValue)
-  )
+function handleSearch(value: DirectorySearch) {
+  search.value = value
+  applySearch()
+}
+
+function applySearch() {
+  patientVisits.value = filterDirectory(patientVisitsFixed.value, search.value)
+  applySort()
 }
 
 function sortById() {
