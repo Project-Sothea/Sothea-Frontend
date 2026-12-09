@@ -18,14 +18,14 @@
         :items="patientVisits"
         :sort-key="sortState.key"
         :sort-asc="sortState.asc"
-        @sort-id="sortById"
-        @sort-referral="sortByReferral"
+        @sort="sortBy"
       />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { sortPatientVisits, type QueueSortKey } from '@shared/utils/patientVisitSort'
 import NavBar from '@shared/ui/navigation/NavBar.vue'
 import PatientQueueToolbar from '../components/PatientQueueToolbar.vue'
 import PatientQueueTable from '../components/PatientQueueTable.vue'
@@ -41,7 +41,7 @@ const toast = useToast()
 const patientVisits = ref<PatientVisitMeta[]>([])
 const patientVisitsFixed = ref<PatientVisitMeta[]>([])
 // Unified sort state so we can reapply after data reload/filter
-const sortState = ref<{ key: null | 'id' | 'referral'; asc: boolean }>({ key: null, asc: true })
+const sortState = ref<{ key: null | QueueSortKey; asc: boolean }>({ key: null, asc: true })
 const dateInput = ref('')
 const maxDate = ref(formatDateISO(new Date()))
 const searchTerm = ref('')
@@ -79,43 +79,19 @@ function handleSearch(val: string, opts: { skipSort?: boolean } = {}) {
   if (!opts.skipSort) applySort()
 }
 
-function sortById() {
-  if (sortState.value.key === 'id') {
+function sortBy(key: QueueSortKey) {
+  if (sortState.value.key === key) {
     sortState.value.asc = !sortState.value.asc
   } else {
-    // First click on a new column: start with descending so user sees an immediate change
-    sortState.value.key = 'id'
-    sortState.value.asc = false
-  }
-  applySort()
-}
-
-function sortByReferral() {
-  if (sortState.value.key === 'referral') {
-    sortState.value.asc = !sortState.value.asc
-  } else {
-    sortState.value.key = 'referral'
-    sortState.value.asc = false
+    sortState.value.key = key
+    sortState.value.asc = key !== 'id'
   }
   applySort()
 }
 
 function applySort() {
   const { key, asc } = sortState.value
-  if (!key) return
-  patientVisits.value = [...patientVisits.value].sort((a, b) => {
-    if (key === 'id') {
-      const aId = a.id ?? 0
-      const bId = b.id ?? 0
-      return asc ? aId - bId : bId - aId
-    }
-    // referral
-    const av = !!a.referralNeeded
-    const bv = !!b.referralNeeded
-    if (av === bv) return 0
-    if (asc) return av ? 1 : -1
-    return av ? -1 : 1
-  })
+  if (key) patientVisits.value = sortPatientVisits(patientVisits.value, key, asc)
 }
 
 async function handleDateChange(val: string) {

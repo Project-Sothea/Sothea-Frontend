@@ -4,74 +4,70 @@
       <table class="w-full min-w-[1240px] leading-normal">
         <thead>
           <tr>
-            <th
-              scope="col"
-              class="px-5 py-5 text-sm font-medium text-left text-gray-800 uppercase border-b border-gray-200 hover:cursor-pointer"
-              style="background: rgba(63, 81, 181, 0.3)"
-              @click="emit('sortById')"
+            <SortableTableHeader
+              class="px-5"
+              :active="sortKey === 'id'"
+              :ascending="sortAsc"
+              @sort="emit('sort', 'id')"
             >
-              <span class="inline-flex items-center">
-                Patient ID
-                <span class="ml-1 inline-block text-[10px] leading-none w-3 text-center">
-                  <template v-if="sortKey === 'id'">
-                    <span v-if="sortAsc">▲</span>
-                    <span v-else>▼</span>
-                  </template>
-                  <template v-else>
-                    <span class="text-gray-500 opacity-60">▲</span>
-                  </template>
-                </span>
-              </span>
-            </th>
-            <th
-              scope="col"
-              class="px-5 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200"
-              style="background: rgba(63, 81, 181, 0.3)"
+              Patient ID
+            </SortableTableHeader>
+            <SortableTableHeader
+              class="px-5"
+              :active="sortKey === 'regDate'"
+              :ascending="sortAsc"
+              @sort="emit('sort', 'regDate')"
             >
               Reg Date
-            </th>
-            <th
-              scope="col"
-              class="px-10 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200"
-              style="background: rgba(63, 81, 181, 0.3)"
+            </SortableTableHeader>
+            <SortableTableHeader
+              class="px-10"
+              :active="sortKey === 'name'"
+              :ascending="sortAsc"
+              @sort="emit('sort', 'name')"
             >
               Patient Name
-            </th>
-            <th
-              scope="col"
-              class="px-10 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200"
-              style="background: rgba(63, 81, 181, 0.3)"
+            </SortableTableHeader>
+            <SortableTableHeader
+              class="px-10"
+              :active="sortKey === 'khmerName'"
+              :ascending="sortAsc"
+              @sort="emit('sort', 'khmerName')"
             >
               Khmer Name
-            </th>
-            <th
-              scope="col"
-              class="px-5 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200"
-              style="background: rgba(63, 81, 181, 0.3)"
+            </SortableTableHeader>
+            <SortableTableHeader
+              class="px-5"
+              :active="sortKey === 'dob'"
+              :ascending="sortAsc"
+              @sort="emit('sort', 'dob')"
             >
               DOB
-            </th>
-            <th
-              scope="col"
-              class="px-3 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200"
-              style="background: rgba(63, 81, 181, 0.3)"
+            </SortableTableHeader>
+            <SortableTableHeader
+              class="px-3"
+              :active="sortKey === 'gender'"
+              :ascending="sortAsc"
+              @sort="emit('sort', 'gender')"
             >
               Gender
-            </th>
-            <th
-              scope="col"
-              class="px-5 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200"
-              style="background: rgba(63, 81, 181, 0.3)"
+            </SortableTableHeader>
+            <SortableTableHeader
+              class="px-5"
+              :active="sortKey === 'familyGroup'"
+              :ascending="sortAsc"
+              @sort="emit('sort', 'familyGroup')"
             >
               Family Group
-            </th>
-            <th
-              scope="col"
-              class="px-5 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200"
-              style="background: rgba(63, 81, 181, 0.3)"
+            </SortableTableHeader>
+            <SortableTableHeader
+              class="px-5"
+              :active="sortKey === 'contactNo'"
+              :ascending="sortAsc"
+              @sort="emit('sort', 'contactNo')"
             >
               Contact No.
-            </th>
+            </SortableTableHeader>
           </tr>
         </thead>
         <tbody>
@@ -97,12 +93,14 @@
 </template>
 
 <script setup lang="ts">
+import SortableTableHeader from '@shared/ui/SortableTableHeader.vue'
+import type { DirectorySortKey } from '@shared/utils/patientVisitSort'
 import TableRow from '@features/patient-directory/components/PatientDirectoryTableRow.vue'
 import type PatientVisitMeta from '@shared/types/PatientVisitMeta'
 
-defineProps<{ items: PatientVisitMeta[]; sortKey: null | 'id'; sortAsc: boolean }>()
+defineProps<{ items: PatientVisitMeta[]; sortKey: null | DirectorySortKey; sortAsc: boolean }>()
 
-const emit = defineEmits<{ (e: 'sortById'): void }>()
+const emit = defineEmits<{ (e: 'sort', key: DirectorySortKey): void }>()
 </script>
 
 <style scoped>

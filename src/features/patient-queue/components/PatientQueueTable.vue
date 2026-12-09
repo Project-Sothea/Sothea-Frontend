@@ -4,84 +4,62 @@
       <table class="w-full min-w-[1240px] leading-normal">
         <thead>
           <tr>
-            <th
-              class="px-4 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200"
-              style="background: rgba(63, 81, 181, 0.3)"
+            <SortableTableHeader
+              class="px-4"
+              :active="sortKey === 'queueNo'"
+              :ascending="sortAsc"
+              @sort="emit('sort', 'queueNo')"
             >
               Queue No.
-            </th>
-            <th
-              class="px-4 py-5 text-sm font-medium text-left text-gray-800 uppercase border-b border-gray-200 hover:cursor-pointer select-none"
-              style="background: rgba(63, 81, 181, 0.3)"
-              @click="$emit('sort-id')"
+            </SortableTableHeader>
+            <SortableTableHeader
+              class="px-4"
+              :active="sortKey === 'id'"
+              :ascending="sortAsc"
+              @sort="emit('sort', 'id')"
             >
-              <span class="inline-flex items-center">
-                Patient ID
-                <span class="ml-1 inline-block text-[10px] leading-none w-3 text-center">
-                  <template v-if="sortKey === 'id'">
-                    <span v-if="sortAsc">▲</span>
-                    <span v-else>▼</span>
-                  </template>
-                  <template v-else>
-                    <span class="text-gray-500 opacity-60">▲</span>
-                  </template>
-                </span>
-              </span>
-            </th>
-            <th
-              class="px-10 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200"
-              style="background: rgba(63, 81, 181, 0.3)"
+              Patient ID
+            </SortableTableHeader>
+            <SortableTableHeader
+              class="px-10"
+              :active="sortKey === 'name'"
+              :ascending="sortAsc"
+              @sort="emit('sort', 'name')"
             >
               Patient Name
-            </th>
-            <th
-              class="px-10 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200"
-              style="background: rgba(63, 81, 181, 0.3)"
+            </SortableTableHeader>
+            <SortableTableHeader
+              class="px-10"
+              :active="sortKey === 'khmerName'"
+              :ascending="sortAsc"
+              @sort="emit('sort', 'khmerName')"
             >
               Khmer Name
-            </th>
-            <th
-              class="px-5 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200"
-              style="background: rgba(63, 81, 181, 0.3)"
+            </SortableTableHeader>
+            <SortableTableHeader
+              class="px-5"
+              :active="sortKey === 'familyGroup'"
+              :ascending="sortAsc"
+              @sort="emit('sort', 'familyGroup')"
             >
               Family Group
-            </th>
-            <th
-              class="px-3 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200"
-              style="background: rgba(63, 81, 181, 0.3)"
+            </SortableTableHeader>
+            <SortableTableHeader
+              class="px-3"
+              :active="sortKey === 'gender'"
+              :ascending="sortAsc"
+              @sort="emit('sort', 'gender')"
             >
               Gender
-            </th>
-            <th
-              class="px-5 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200"
-              style="background: rgba(63, 81, 181, 0.3)"
+            </SortableTableHeader>
+            <SortableTableHeader
+              class="px-5"
+              :active="sortKey === 'drugAllergies'"
+              :ascending="sortAsc"
+              @sort="emit('sort', 'drugAllergies')"
             >
               Allergies
-            </th>
-            <!-- <th
-              class="px-5 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200"
-              style="background: rgba(63, 81, 181, 0.3)"
-            >
-              Prescription
-            </th>
-            <th
-              class="px-7 py-5 text-sm font-medium text-left text-gray-800 uppercase bg-indigo-200 border-b border-gray-200 hover:cursor-pointer select-none"
-              style="background: rgba(63, 81, 181, 0.3)"
-              @click="$emit('sort-referral')"
-            >
-              <span class="inline-flex items-center">
-                Referral
-                <span class="ml-1 inline-block text-[10px] leading-none w-3 text-center">
-                  <template v-if="sortKey === 'referral'">
-                    <span v-if="sortAsc">▲</span>
-                    <span v-else>▼</span>
-                  </template>
-                  <template v-else>
-                    <span class="text-gray-500 opacity-60">▲</span>
-                  </template>
-                </span>
-              </span>
-            </th> -->
+            </SortableTableHeader>
           </tr>
         </thead>
         <tbody>
@@ -110,10 +88,13 @@
   </div>
 </template>
 <script setup lang="ts">
+import SortableTableHeader from '@shared/ui/SortableTableHeader.vue'
+import type { QueueSortKey } from '@shared/utils/patientVisitSort'
 import TableRow from './PatientQueueTableRow.vue'
 import type PatientVisitMeta from '@shared/types/PatientVisitMeta'
 
-defineProps<{ items: PatientVisitMeta[]; sortKey: null | 'id' | 'referral'; sortAsc: boolean }>()
+defineProps<{ items: PatientVisitMeta[]; sortKey: null | QueueSortKey; sortAsc: boolean }>()
+const emit = defineEmits<{ (e: 'sort', key: QueueSortKey): void }>()
 </script>
 <style scoped>
 .even-row {

@@ -14,13 +14,14 @@
         :items="patientVisits"
         :sort-key="sortState.key"
         :sort-asc="sortState.asc"
-        @sortById="sortById"
+        @sort="sortBy"
       />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { sortPatientVisits, type DirectorySortKey } from '@shared/utils/patientVisitSort'
 import { onMounted, ref } from 'vue'
 import NavBar from '@shared/ui/navigation/NavBar.vue'
 import PatientDirectoryToolbar from '@patient-directory/components/PatientDirectoryToolbar.vue'
@@ -35,7 +36,7 @@ const toast = useToast()
 const patientVisits = ref<PatientVisitMeta[]>([])
 const patientVisitsFixed = ref<PatientVisitMeta[]>([])
 const search = ref<DirectorySearch>({ key: 'id', query: '' })
-const sortState = ref<{ key: null | 'id'; asc: boolean }>({ key: null, asc: true })
+const sortState = ref<{ key: null | DirectorySortKey; asc: boolean }>({ key: null, asc: true })
 
 async function getData() {
   try {
@@ -58,25 +59,19 @@ function applySearch() {
   applySort()
 }
 
-function sortById() {
-  if (sortState.value.key === 'id') {
+function sortBy(key: DirectorySortKey) {
+  if (sortState.value.key === key) {
     sortState.value.asc = !sortState.value.asc
   } else {
-    sortState.value.key = 'id'
-    // Start descending so first click shows movement
-    sortState.value.asc = false
+    sortState.value.key = key
+    sortState.value.asc = key !== 'id'
   }
   applySort()
 }
 
 function applySort() {
   const { key, asc } = sortState.value
-  if (!key) return
-  patientVisits.value = [...patientVisits.value].sort((a, b) => {
-    const aId = a.id ?? 0
-    const bId = b.id ?? 0
-    return asc ? aId - bId : bId - aId
-  })
+  if (key) patientVisits.value = sortPatientVisits(patientVisits.value, key, asc)
 }
 
 onMounted(() => {
