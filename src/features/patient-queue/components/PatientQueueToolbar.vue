@@ -21,8 +21,9 @@
         />
       </div>
     </div>
-    <div class="flex shrink-0 items-center space-x-3 hover:cursor-pointer">
-      <p style="font-size: medium" class="hover:text-gray-500" @click="$emit('refresh')">
+    <div class="flex shrink-0 items-center space-x-3">
+      <p class="text-base">{{ queueCount }} in queue</p>
+      <p style="font-size: medium" class="cursor-pointer hover:text-gray-500" @click="$emit('refresh')">
         Refresh List &#x21bb;
       </p>
     </div>
@@ -33,7 +34,7 @@
 import DatePicker from '@shared/ui/DatePicker.vue'
 import { ref, watch, toRefs } from 'vue'
 
-const props = defineProps<{ search?: string; date?: string; maxDate: string }>()
+const props = defineProps<{ search?: string; date?: string; maxDate: string; queueCount: number }>()
 const emit = defineEmits<{
   (e: 'search', value: string): void
   (e: 'date-change', value: string): void

@@ -9,6 +9,7 @@
         :search="searchTerm"
         :date="dateInput"
         :max-date="maxDate"
+        :queue-count="patientVisitsFixed.length"
         @search="handleSearch"
         @date-change="handleDateChange"
         @refresh="getData"
