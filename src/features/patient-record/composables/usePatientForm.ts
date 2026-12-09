@@ -17,7 +17,7 @@ export interface UsePatientForm {
   dobInputError: Ref<string | null>
   gender: Ref<'M' | 'F' | ''>
   village: Ref<string>
-  familyGroup: Ref<string>
+  familyGroup: Ref<string | null>
   contactNo: Ref<string | null>
   drugAllergies: Ref<string | null>
   selectedPhoto: Ref<string>
@@ -52,7 +52,7 @@ export function usePatientForm(options: UsePatientFormOptions = {}): UsePatientF
   const dobInputError = ref<string | null>(null)
   const gender = ref<'M' | 'F' | ''>((initial?.gender as any) ?? '')
   const village = ref(initial?.village ?? '')
-  const familyGroup = ref(initial?.familyGroup ?? '')
+  const familyGroup = ref<string | null>(initial?.familyGroup ?? '')
   const contactNo = ref<string | null>(initial?.contactNo ?? '')
   const drugAllergies = ref<string | null>(initial?.drugAllergies ?? '')
   const selectedPhoto = ref('')
@@ -82,7 +82,7 @@ export function usePatientForm(options: UsePatientFormOptions = {}): UsePatientF
     if (!validate()) return null
     return {
       name: name.value.trim(),
-      familyGroup: familyGroup.value.trim() || null,
+      familyGroup: (familyGroup.value ?? '').trim() || null,
       khmerName: khmerName.value.trim(),
       dob: dob.value,
       gender: gender.value || '',
