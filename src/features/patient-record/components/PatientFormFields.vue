@@ -130,6 +130,14 @@
           </div>
         </div>
       </div>
+      <div>
+        <label for="dietary-requirements" class="mb-1 block text-sm font-medium text-dark">
+          Dietary Requirements
+        </label>
+        <input id="dietary-requirements" v-model="dietaryRequirements" :disabled="disabled" type="text"
+          :placeholder="disabled ? 'No dietary requirements recorded' : 'Enter Dietary Requirements'"
+          class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200" />
+      </div>
     </div>
 
     <div class="col-span-1">
@@ -215,6 +223,7 @@ const village = map('village')
 const familyGroup = map('familyGroup')
 const contactNo = map('contactNo')
 const drugAllergies = map('drugAllergies')
+const dietaryRequirements = map('dietaryRequirements')
 </script>
 <style scoped>
 .req {

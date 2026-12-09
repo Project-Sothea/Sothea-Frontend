@@ -8,4 +8,5 @@ export default interface PatientDetails {
   village: string
   contactNo: string | null
   drugAllergies: string | null
+  dietaryRequirements: string | null
 }

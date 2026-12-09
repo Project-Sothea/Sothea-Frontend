@@ -96,6 +96,7 @@ const {
   familyGroup,
   contactNo,
   drugAllergies,
+  dietaryRequirements,
   selectedPhoto,
   photoFile,
   ageComputed,
@@ -117,7 +118,8 @@ const formDraft = useAutoDraft<PatientPayload>({
     { key: 'village', ref: village },
     { key: 'familyGroup', ref: familyGroup },
     { key: 'contactNo', ref: contactNo },
-    { key: 'drugAllergies', ref: drugAllergies }
+    { key: 'drugAllergies', ref: drugAllergies },
+    { key: 'dietaryRequirements', ref: dietaryRequirements }
   ],
   persistWhen: (isEditing) => isEditing.value && !props.isAdd,
   expirationMs: 30 * 60 * 1000,

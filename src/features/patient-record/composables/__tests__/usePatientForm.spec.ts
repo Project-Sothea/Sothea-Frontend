@@ -24,7 +24,8 @@ describe('patient optional fields', () => {
           village: 'SO',
           familyGroup: value,
           contactNo: value,
-          drugAllergies: value
+          drugAllergies: value,
+          dietaryRequirements: value
         }
         const draft = useAutoDraft<PatientPayload>({
           storageKey: ref(null),
@@ -36,7 +37,8 @@ describe('patient optional fields', () => {
             { key: 'village', ref: form.village },
             { key: 'familyGroup', ref: form.familyGroup },
             { key: 'contactNo', ref: form.contactNo },
-            { key: 'drugAllergies', ref: form.drugAllergies }
+            { key: 'drugAllergies', ref: form.drugAllergies },
+            { key: 'dietaryRequirements', ref: form.dietaryRequirements }
           ]
         })
 
@@ -46,7 +48,8 @@ describe('patient optional fields', () => {
           ...patient,
           familyGroup: expected,
           contactNo: expected,
-          drugAllergies: expected
+          drugAllergies: expected,
+          dietaryRequirements: expected
         })
       })
     } finally {

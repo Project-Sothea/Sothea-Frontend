@@ -11,6 +11,7 @@ export interface PatientPayload {
   village: string
   contactNo: string | null
   drugAllergies: string | null
+  dietaryRequirements: string | null
 }
 
 export interface CreatePatientResponse {

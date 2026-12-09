@@ -20,6 +20,7 @@ export interface UsePatientForm {
   familyGroup: Ref<string | null>
   contactNo: Ref<string | null>
   drugAllergies: Ref<string | null>
+  dietaryRequirements: Ref<string | null>
   selectedPhoto: Ref<string>
   photoFile: Ref<File | null>
   ageComputed: Ref<number | null>
@@ -55,6 +56,7 @@ export function usePatientForm(options: UsePatientFormOptions = {}): UsePatientF
   const familyGroup = ref<string | null>(initial?.familyGroup ?? '')
   const contactNo = ref<string | null>(initial?.contactNo ?? '')
   const drugAllergies = ref<string | null>(initial?.drugAllergies ?? '')
+  const dietaryRequirements = ref<string | null>(initial?.dietaryRequirements ?? '')
   const selectedPhoto = ref('')
   const photoFile = ref<File | null>(null)
 
@@ -88,7 +90,8 @@ export function usePatientForm(options: UsePatientFormOptions = {}): UsePatientF
       gender: gender.value || '',
       village: village.value.trim(),
       contactNo: (contactNo.value || '').trim() || null,
-      drugAllergies: (drugAllergies.value || '').trim() || null
+      drugAllergies: (drugAllergies.value || '').trim() || null,
+      dietaryRequirements: (dietaryRequirements.value || '').trim() || null
     }
   }
 
@@ -103,6 +106,7 @@ export function usePatientForm(options: UsePatientFormOptions = {}): UsePatientF
     familyGroup.value = src?.familyGroup ?? ''
     contactNo.value = src?.contactNo ?? ''
     drugAllergies.value = src?.drugAllergies ?? ''
+    dietaryRequirements.value = src?.dietaryRequirements ?? ''
     selectedPhoto.value = ''
     photoFile.value = null
   }
@@ -122,6 +126,7 @@ export function usePatientForm(options: UsePatientFormOptions = {}): UsePatientF
     familyGroup,
     contactNo,
     drugAllergies,
+    dietaryRequirements,
     selectedPhoto,
     photoFile,
     ageComputed: ageComputed as Ref<number | null>,
