@@ -44,16 +44,18 @@ function mountVisit() {
 describe('new visit registration date', () => {
   it.each([null, '2026-11-02'])('saves the displayed calendar day at 12:58 a.m. (selection: %s)', async (selectedDate) => {
     const root = mountVisit()
-    const input = root.querySelector<HTMLInputElement>('input[type="date"]')!
-    expect(input.value).toBe('2026-11-04')
+    await nextTick()
+    const input = root.querySelector<HTMLInputElement>('#admin-reg-date')!
+    expect(input.value).toBe('04/11/2026')
 
     if (selectedDate) {
-      input.value = selectedDate
+      input.value = selectedDate.split('-').reverse().join('/')
       input.dispatchEvent(new Event('input', { bubbles: true }))
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
       await nextTick()
     }
 
-    const displayedDate = input.value
+    const displayedDate = input.value.split('/').reverse().join('-')
     root.querySelector<HTMLButtonElement>('button')!.click()
     await nextTick()
 

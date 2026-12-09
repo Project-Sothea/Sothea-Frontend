@@ -48,10 +48,11 @@
                   <label class="block mb-1 text-gray-700"
                     >Expiry Date <span class="text-red-600">*</span></label
                   >
-                  <input
+                  <DatePicker
                     v-model="form.batch.expiryDate"
-                    type="date"
-                    :class="inputClass(errors.expiryDate)"
+                    label="Expiry Date"
+                    :invalid="!!errors.expiryDate"
+                    class="mt-1 [--dp-input-padding:8px_12px_8px_35px]"
                   />
                   <p v-if="errors.expiryDate" class="err">{{ errors.expiryDate }}</p>
                 </div>
@@ -146,6 +147,7 @@
 </template>
 
 <script setup lang="ts">
+import DatePicker from '@shared/ui/DatePicker.vue'
 import { ref, watch } from 'vue'
 import { useToast } from 'vue-toast-notification'
 import type { BatchPostData } from '../types/Batch'

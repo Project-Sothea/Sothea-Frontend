@@ -12,12 +12,12 @@
         />
       </div>
       <div class="shrink-0">
-        <input
-          type="date"
-          :max="maxDate"
+        <DatePicker
           v-model="localDate"
-          @input="emitDateChange"
-          class="rounded-lg border-transparent appearance-none w-full sm:w-48 bg-gray-300 border border-gray-300 py-3 px-5 text-gray-700 placeholder-gray-400 shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
+          :max-date="maxDate"
+          label="Queue date"
+          @update:model-value="emitDateChange"
+          class="w-full sm:w-48 [--dp-background-color:theme('colors.gray.300')] [--dp-input-padding:12px_12px_12px_35px]"
         />
       </div>
     </div>
@@ -30,6 +30,7 @@
 </template>
 
 <script setup lang="ts">
+import DatePicker from '@shared/ui/DatePicker.vue'
 import { ref, watch, toRefs } from 'vue'
 
 const props = defineProps<{ search?: string; date?: string; maxDate: string }>()

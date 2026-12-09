@@ -128,10 +128,11 @@
             <label class="block mb-1 text-gray-700"
               >Expiry Date <span class="text-red-600">*</span></label
             >
-            <input
+            <DatePicker
               v-model="b.batch.expiryDate"
-              type="date"
-              :class="inputClass(rowErr(bIdx, 'expiryDate'))"
+              label="Expiry Date"
+              :invalid="!!rowErr(bIdx, 'expiryDate')"
+              class="mt-1 [--dp-input-padding:8px_12px_8px_35px]"
             />
             <p class="err" v-if="rowErr(bIdx, 'expiryDate')">{{ rowErr(bIdx, 'expiryDate') }}</p>
           </div>
@@ -245,6 +246,7 @@
 </template>
 
 <script setup lang="ts">
+import DatePicker from '@shared/ui/DatePicker.vue'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useToast } from 'vue-toast-notification'

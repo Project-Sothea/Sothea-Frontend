@@ -8,12 +8,14 @@
               >Date Registered <span class="req">*</span></label
             >
             <div class="relative z-20">
-              <input
+              <DatePicker
                 v-model="regDate"
                 :disabled="disabled"
-                type="date"
-                :max="maxDate"
-                class="w-full bg-transparent rounded-md border border-stroke py-1.5 px-3 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200 disabled:border-gray-2"
+                :max-date="maxDate"
+                :clearable="false"
+                required
+                id="admin-reg-date"
+                label="Date Registered"
               />
             </div>
           </div>
@@ -61,15 +63,13 @@
           <div class="ml-2 w-1/2">
             <label class="mb-1 block text-sm font-medium text-dark">Last Menstrual Period</label>
             <div class="relative z-20">
-              <input
+              <DatePicker
                 v-model="lastMenstrualPeriod"
                 :disabled="disabled || isMale"
-                type="date"
-                :max="maxDate"
-                :class="[
-                  'w-full rounded-md border border-stroke py-1.5 px-3 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:border-gray-2',
-                  disabled || isMale ? 'bg-[#3f51b5]/50 disabled:bg-[#3f51b5]/50' : 'bg-transparent'
-                ]"
+                :max-date="maxDate"
+                id="admin-last-menstrual-period"
+                label="Last Menstrual Period"
+                class="[--dp-disabled-color:#3f51b580]"
               />
             </div>
           </div>
@@ -105,6 +105,7 @@
 </template>
 <script setup lang="ts">
 import { computed } from 'vue'
+import DatePicker from '@shared/ui/DatePicker.vue'
 import { useAdminForm } from '@patient-record/composables/useAdminForm'
 import { formatDateISO } from '@shared/utils/date'
 
