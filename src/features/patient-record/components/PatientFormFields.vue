@@ -97,6 +97,7 @@
               class="w-full bg-transparent rounded-md border border-stroke py-1.5 pr-3 pl-12 text-dark-6 outline-none transition focus:border-primary disabled:cursor-default disabled:bg-gray-200">
               <option value="SO">Srae Ou</option>
               <option value="KS">Krang Svat</option>
+              <option value="Others">Others</option>
             </select>
 
             <span class="absolute top-1/2 left-4 -translate-y-1/2 pointer-events-none z-30">
