@@ -69,6 +69,8 @@
                 :max-date="maxDate"
                 id="admin-last-menstrual-period"
                 label="Last Menstrual Period"
+                allow-by-age
+                :date-of-birth="dateOfBirth"
                 class="[--dp-disabled-color:#3f51b580]"
               />
             </div>
@@ -114,6 +116,7 @@ const props = defineProps<{
   disabled?: boolean
   maxDate: string
   gender?: 'M' | 'F' | ''
+  dateOfBirth?: Date | string | null
 }>()
 
 function map<K extends keyof ReturnType<typeof useAdminForm>>(key: K) {

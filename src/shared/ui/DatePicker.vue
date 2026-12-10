@@ -20,7 +20,7 @@
       :teleport="teleport"
       :floating="{ arrow: false }"
       placeholder="DD/MM/YYYY"
-      :ui="{ menu: mode === 'years' ? 'date-picker-years-menu' : '' }"
+      :ui="{ menu: mode !== 'calendar' ? 'date-picker-years-menu' : '' }"
       class="date-picker"
       @open="setMode('calendar')"
       @text-input="emit('text-input', $event)"
@@ -28,8 +28,8 @@
       <template #menu-header>
         <div :class="['min-w-[260px] p-2', { 'pb-0': mode === 'calendar' }]">
           <div
-            class="mx-auto flex w-fit overflow-hidden rounded-md border border-[#3f51b5]"
-            :class="{ 'mb-2': mode === 'years' }"
+            class="mx-auto flex w-fit divide-x divide-[#3f51b5] overflow-hidden rounded-md border border-[#3f51b5]"
+            :class="{ 'mb-2': mode !== 'calendar' }"
             role="group"
             :aria-label="`${label} input mode`"
           >
@@ -37,7 +37,10 @@
               v-for="option in modes"
               :key="option.value"
               type="button"
-              :disabled="disabled"
+              :disabled="disabled || (option.value === 'age' && !birthDate)"
+              :title="
+                option.value === 'age' && !birthDate ? 'Date of birth is required' : undefined
+              "
               :aria-pressed="mode === option.value"
               :class="[
                 'px-3 py-1 text-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] disabled:cursor-default disabled:opacity-50',
@@ -49,7 +52,7 @@
             </button>
           </div>
           <input
-            v-if="mode === 'years'"
+            v-if="mode !== 'calendar'"
             :value="yearsAgo"
             type="number"
             min="0"
@@ -57,16 +60,16 @@
             step="1"
             :disabled="disabled"
             required
-            :aria-label="`${label}: years ago`"
+            :aria-label="`${label}: ${mode === 'age' ? 'age in years' : 'years ago'}`"
             :aria-invalid="!!yearsError || undefined"
-            placeholder="Years ago"
+            :placeholder="mode === 'age' ? 'Age in years' : 'Years ago'"
             class="years-input min-h-[38px] w-full rounded-md border border-gray-300 px-3 py-1.5 outline-none focus:border-[#3f51b5] disabled:cursor-default disabled:bg-gray-200"
             @input="updateYearsAgo"
             @keydown.stop
             @keydown.enter.stop.prevent="applyYearsAgo"
           />
 
-          <template v-if="mode === 'years'">
+          <template v-if="mode !== 'calendar'">
             <p v-if="yearsError" class="mt-2 text-sm text-red-500" role="alert">{{ yearsError }}</p>
             <button
               type="button"
@@ -86,7 +89,7 @@
 import { computed, ref, watch } from 'vue'
 import { VueDatePicker } from '@vuepic/vue-datepicker'
 import '@vuepic/vue-datepicker/dist/main.css'
-import { format, isValid, parse } from 'date-fns'
+import { addYears, differenceInYears, format, isValid, parse } from 'date-fns'
 
 const props = withDefaults(
   defineProps<{
@@ -99,6 +102,8 @@ const props = withDefaults(
     id?: string
     label: string
     teleport?: boolean
+    allowByAge?: boolean
+    dateOfBirth?: Date | string | null
   }>(),
   { clearable: true, teleport: true }
 )
@@ -106,19 +111,35 @@ const emit = defineEmits<{
   'update:modelValue': [value: string]
   'text-input': [value: Event | string]
 }>()
-const modes = [
-  { value: 'calendar', label: 'Calendar' },
-  { value: 'years', label: 'Years Ago' }
-] as const
-const mode = ref<'calendar' | 'years'>('calendar')
+const modes = computed(
+  () =>
+    [
+      { value: 'calendar', label: 'Calendar' },
+      { value: 'years', label: 'Years Ago' },
+      ...(props.allowByAge ? [{ value: 'age', label: 'By Age' } as const] : [])
+    ] as const
+)
+type InputMode = 'calendar' | 'years' | 'age'
+const mode = ref<InputMode>('calendar')
+const birthDate = computed(() => {
+  const value =
+    typeof props.dateOfBirth === 'string'
+      ? parse(props.dateOfBirth.slice(0, 10), 'yyyy-MM-dd', new Date())
+      : props.dateOfBirth
+  return value && isValid(value) ? value : null
+})
 const currentYear = new Date().getFullYear()
 const yearsAgo = ref('')
 const yearsError = ref('')
 const picker = ref<InstanceType<typeof VueDatePicker> | null>(null)
 
-function setMode(value: 'calendar' | 'years') {
+function setMode(value: InputMode) {
   mode.value = value
-  yearsAgo.value = date.value ? String(currentYear - date.value.getFullYear()) : ''
+  yearsAgo.value = date.value
+    ? value === 'age' && birthDate.value
+      ? String(differenceInYears(date.value, birthDate.value))
+      : String(currentYear - date.value.getFullYear())
+    : ''
   yearsError.value = ''
 }
 
@@ -129,17 +150,17 @@ function updateYearsAgo(event: Event) {
 
 function applyYearsAgo() {
   const years = Number(yearsAgo.value)
-  const value = parse(
-    String(currentYear - years).padStart(4, '0') + '-01-01',
-    'yyyy-MM-dd',
-    new Date()
-  )
+  const value =
+    mode.value === 'age' && birthDate.value
+      ? addYears(birthDate.value, years)
+      : parse(String(currentYear - years).padStart(4, '0') + '-01-01', 'yyyy-MM-dd', new Date())
   const maxDate = props.maxDate ? parse(props.maxDate, 'yyyy-MM-dd', new Date()) : null
   if (
     yearsAgo.value === '' ||
     !Number.isInteger(years) ||
     years < 0 ||
     years >= currentYear ||
+    (mode.value === 'age' && !birthDate.value) ||
     !isValid(value) ||
     (maxDate && value > maxDate)
   ) {
@@ -166,7 +187,11 @@ const date = computed<Date | null>({
 watch(
   date,
   (value) => {
-    yearsAgo.value = value ? String(currentYear - value.getFullYear()) : ''
+    yearsAgo.value = value
+      ? mode.value === 'age' && birthDate.value
+        ? String(differenceInYears(value, birthDate.value))
+        : String(currentYear - value.getFullYear())
+      : ''
   },
   { immediate: true }
 )

@@ -8,6 +8,7 @@
         :disabled="false"
         :maxDate="maxDate"
         :gender="patientData?.patientDetails?.gender || ''"
+        :date-of-birth="patientData?.patientDetails?.dob"
       />
 
       <!-- Save Button -->

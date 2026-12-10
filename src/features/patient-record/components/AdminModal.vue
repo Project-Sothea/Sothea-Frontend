@@ -3,7 +3,8 @@
     <div class="flex flex-col rounded-lg w-3/4 max-h-fit border border-gray-300 p-10">
       <h1>Admin Details</h1>
       <br />
-      <AdminFormFields :form="formRef" :disabled="!isEditing && !isAdd" :maxDate="maxDate" :gender="patientGender" />
+      <AdminFormFields :form="formRef" :disabled="!isEditing && !isAdd" :maxDate="maxDate" :gender="patientGender"
+        :date-of-birth="pendingPatientPayload?.patient?.dob ?? patientData?.patientDetails?.dob" />
 
       <!-- Save Button -->
       <div class="flex flex-row-reverse w-full mt-5">
