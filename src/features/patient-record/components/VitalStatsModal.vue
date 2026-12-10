@@ -27,7 +27,7 @@
           </div>
 
           <!-- SpO2 -->
-          <div class="ml-3 w-1/4"  v-if="age !== null && age > 16">
+          <div class="ml-3 w-1/4">
             <label for="" class="mb-1 block text-sm font-medium text-dark">
               SpO2
               </label>
