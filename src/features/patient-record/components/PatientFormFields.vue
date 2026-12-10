@@ -38,17 +38,9 @@
             <span class="req">*</span>
           </label>
           <div class="relative z-40">
-            <VueDatePicker v-model="dob" :disabled="disabled" :max-date="maxDate"
-              :time-config="{ enableTimePicker: false }" :formats="{ input: 'dd/MM/yyyy' }" :text-input="{
-                format: parseDobInput,
-                enterSubmit: true,
-                tabSubmit: true,
-                openMenu: 'open'
-              }" :input-attrs="{
-                id: 'patient-dob', clearable: false, inputmode: 'text', required: true,
-                state: form.dobInputError.value ? false : undefined
-              }" :aria-labels="{ input: 'Date of birth', calendarIcon: 'Choose date of birth' }" auto-apply
-              placeholder="DD/MM/YYYY" :data-warning="age !== null && age <= 16"
+            <DatePicker v-model="dobDateString" :disabled="disabled" :max-date="maxDate"
+              id="patient-dob" label="Date of birth" :clearable="false" :teleport="false" required
+              :invalid="!!form.dobInputError.value" :data-warning="age !== null && age <= 16"
               class="dob-picker data-[warning=true]:[--dp-background-color:theme('colors.red.200')] data-[warning=true]:![--dp-disabled-color:theme('colors.red.200')] "
               @text-input="validateDobInput" />
           </div>
@@ -168,9 +160,8 @@
 </template>
 <script setup lang="ts">
 import { computed } from 'vue'
-import { VueDatePicker } from '@vuepic/vue-datepicker'
-import '@vuepic/vue-datepicker/dist/main.css'
-import { isValid, parse } from 'date-fns'
+import DatePicker from '@shared/ui/DatePicker.vue'
+import { format, isValid, parse } from 'date-fns'
 import { usePatientForm } from '@patient-record/composables/usePatientForm'
 
 const props = defineProps<{
@@ -193,10 +184,11 @@ function map<K extends keyof ReturnType<typeof usePatientForm>>(key: K) {
 
 const name = map('name')
 const khmerName = map('khmerName')
-const dob = computed<Date>({
-  get: () => props.form.dob.value,
-  set(value: Date | null) {
-    if (value && isValid(value)) props.form.setDob(value)
+const dobDateString = computed<string>({
+  get: () => format(props.form.dob.value, 'yyyy-MM-dd'),
+  set(value) {
+    const date = parse(value, 'yyyy-MM-dd', new Date())
+    if (isValid(date)) props.form.setDob(date)
   }
 })
 
@@ -245,6 +237,10 @@ const dietaryRequirements = map('dietaryRequirements')
 }
 
 .dob-picker[data-warning='true'] :deep(.dp--input:not(:disabled)) {
+  background-color: #fecaca;
+}
+
+.dob-picker[data-warning='true'] :deep(.years-input) {
   background-color: #fecaca;
 }
 </style>

@@ -39,6 +39,55 @@ async function typeDate(input: HTMLInputElement, value: string) {
 }
 
 describe('patient date of birth', () => {
+  it('offers Years Ago inside the popup and keeps the main input formatted as a date', async () => {
+    const { form, input } = await mountForm()
+    expect(document.querySelector('[role="group"]')).toBeNull()
+    input.click()
+    await flush()
+    await vi.waitFor(() => expect(document.querySelector('[role="group"]')).not.toBeNull())
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[role="group"] button')
+    expect(buttons[0].getAttribute('aria-pressed')).toBe('true')
+    buttons[1].click()
+    await flush()
+    const yearsInput = document.querySelector<HTMLInputElement>('input[type="number"]')!
+    expect(input.type).toBe('text')
+    expect(input.value).toBe('15/06/2000')
+    expect(yearsInput.closest('[role="dialog"]')).not.toBeNull()
+    await typeDate(yearsInput, '25')
+    expect(input.value).toBe('15/06/2000')
+    yearsInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    await flush()
+    expect(format(form.dob.value, 'yyyy-MM-dd')).toBe(String(new Date().getFullYear() - 25) + '-01-01')
+    expect(input.value).toBe('01/01/' + (new Date().getFullYear() - 25))
+    expect(form.validate()).toBe(true)
+    expect(input.getAttribute('aria-expanded')).toBe('false')
+    input.click()
+    await flush()
+    await vi.waitFor(() => expect(document.querySelector('[role="group"]')).not.toBeNull())
+    expect(document.querySelector('[role="group"] button')?.getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('keeps the saved date until a valid Years Ago value is applied', async () => {
+    const { form, input } = await mountForm()
+    input.click()
+    await flush()
+    await vi.waitFor(() => expect(document.querySelector('[role="group"]')).not.toBeNull())
+    document.querySelectorAll<HTMLButtonElement>('[role="group"] button')[1].click()
+    await flush()
+    const yearsInput = document.querySelector<HTMLInputElement>('input[type="number"]')!
+    for (const value of ['', '-1', '2.5', String(new Date().getFullYear())]) {
+      await typeDate(yearsInput, value)
+      yearsInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+      await flush()
+      expect(input.value).toBe('15/06/2000')
+      expect(document.querySelector('[role="alert"]')?.textContent).toContain('whole number')
+    }
+    await typeDate(yearsInput, '30')
+    yearsInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    await flush()
+    expect(format(form.dob.value, 'yyyy-MM-dd')).toBe(String(new Date().getFullYear() - 30) + '-01-01')
+  })
+
   it('uses a text datepicker with a four-digit year', async () => {
     const { input } = await mountForm()
     expect(input.type).toBe('text')
