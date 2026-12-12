@@ -37,7 +37,7 @@
       <textarea
         id="referral-comments"
         v-model="additionalComments"
-        rows="4"
+        rows="24"
         placeholder="Enter additional comments"
         :disabled="!isEditing || isSubmitting"
         class="mt-2 w-full rounded-md border border-gray-300 p-3 text-sm outline-none focus:border-[#3f51b5] disabled:bg-gray-200"
